@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Disabled standalone AME source and event contract",
+  "description": "Validation only. No executable standalone adapter is registered.",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "operationId",
+        "source",
+        "presetPath",
+        "presetSha256",
+        "outputPath",
+        "range"
+      ],
+      "properties": {
+        "kind": {
+          "const": "enqueue"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "path"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "file"
+                },
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "path",
+                "projectSha256",
+                "itemId"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "sequence",
+                    "composition"
+                  ]
+                },
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "projectSha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "itemId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "dynamicLinkGUID": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        },
+        "presetPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "presetSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "outputPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "range": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "full"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "startTicks",
+                "endTicks"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "in-out"
+                },
+                "startTicks": {
+                  "type": "string",
+                  "pattern": "^\\d+$"
+                },
+                "endTicks": {
+                  "type": "string",
+                  "pattern": "^\\d+$"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "operationId",
+        "sessionId",
+        "jobId",
+        "phase",
+        "outputPath"
+      ],
+      "properties": {
+        "kind": {
+          "const": "event"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "jobId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "phase": {
+          "enum": [
+            "queued",
+            "rendering",
+            "completed",
+            "failed",
+            "canceled"
+          ]
+        },
+        "outputPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "progress": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    }
+  ]
+}

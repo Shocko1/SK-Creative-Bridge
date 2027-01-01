@@ -1,0 +1,9 @@
+# Local video inspection
+
+The media worker resolves FFprobe and FFmpeg through Tools/tools.json and its registered shared catalog. It accepts local media only. No frames or audio are uploaded.
+
+- local.media.probe takes an absolute sourcePath. The response lists streams, dimensions, durations, original start times and a bounded sample of presentation timestamps from the first 96 packets. Variable timing within this sample is evidence about those frames only. A full recording may change cadence later.
+- local.analysis.tiles takes sourcePath and an explicit outputRoot outside the toolbox, or a disposable location in One time use things. Optional start and end use seconds relative to the beginning of the video stream. The interval excludes end. Choose an end explicitly when the source has no reliable duration.
+- Use a distinct operationId for a new request. Output includes outputPath for the 4 by 4 sheet and reportPath for the JSON manifest. Each cell is 384 by 216 with aspect-ratio padding. Its bottom label contains the clip ID and the decoded presentation timestamp from the source. A source with a nonzero initial timestamp retains that offset. The manifest records the requested time, actual integer timestamp, time base, seconds and image checksum.
+- Resuming a partial extraction checks each verified cell independently. The key includes the original path and filesystem identity, timestamps, stream, range and tool metadata. A changed or corrupt published file blocks reuse. The source identity uses file metadata, so use a fresh output directory when metadata may have been preserved across a content replacement.
+- Very short windows can contain fewer than sixteen distinct frames. Check distinctFrames, actual timestamps and the repeated flag. Recheck candidate moments on the native source and inspect neighboring frames before choosing edit points. These contact sheets are for initial review.

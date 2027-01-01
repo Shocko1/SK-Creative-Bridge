@@ -1,0 +1,1 @@
+{"name":"sk-adobe-mcp","private":true,"version":"0.9.3","engines":{"node":">=22"},"dependencies":{"@modelcontextprotocol/sdk":"1.32.3","ajv":"8.20.0"}}

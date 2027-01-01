@@ -1,0 +1,27 @@
+{
+  "name": "adobe_state",
+  "description": "Read current SK connections, active targets and pending work. Never launches an editor.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "app": {
+        "enum": [
+          "pr",
+          "ae",
+          "me",
+          "all",
+          "local"
+        ]
+      },
+      "doctor": {
+        "type": "boolean"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": false
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "name": "adobe_execute",
+  "description": "Apply one registered action or a bounded plan. Bind writes to a current session, project scope and unique operationId. Preview never edits. attachedOnly defers window changes. Use resumeWithWindows only for an authorized, confirmed unsent deferral.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "schemaVersion": {
+        "const": 2
+      },
+      "operationId": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,99}$"
+      },
+      "action": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": {
+        "type": "object"
+      },
+      "target": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "projectPath": {
+            "type": "string",
+            "minLength": 1
+          },
+          "projectId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "documentId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "documentInstance": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "sequenceId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expectedRevision": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "compId": {
+            "type": "integer"
+          },
+          "layerId": {
+            "type": "integer"
+          }
+        }
+      },
+      "steps": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 2000,
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,99}$"
+            },
+            "action": {
+              "type": "string",
+              "minLength": 1
+            },
+            "input": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "phase": {
+        "enum": [
+          "preview",
+          "apply"
+        ]
+      },
+      "return": {
+        "enum": [
+          "summary",
+          "details"
+        ]
+      },
+      "captureHistory": {
+        "const": true
+      },
+      "attachedOnly": {
+        "const": true
+      },
+      "resume": {
+        "const": true
+      },
+      "resumeWithWindows": {
+        "const": true
+      },
+      "stopOnError": {
+        "const": true
+      },
+      "planFile": {
+        "type": "string",
+        "minLength": 1
+      },
+      "planSha256": {
+        "type": "string",
+        "pattern": "^[a-fA-F0-9]{64}$"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "annotations": {
+    "readOnlyHint": false,
+    "openWorldHint": false
+  }
+}

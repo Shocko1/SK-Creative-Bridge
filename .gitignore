@@ -1,0 +1,43 @@
+# Local tools and access data
+/Tools/In use/
+/Tools/To Try/
+/Tools/APIs/
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.token
+*.local.json
+.npmrc
+.codex/
+.claude/
+.agents/
+.mcp.json
+.vscode/
+
+# Local installs and generated state
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+env/
+runtime/
+*.log
+/One time use things/
+/logs/
+/Backup/
+SK Runtime/
+SK Logs/
+SK Checkpoints/
+*.prproj
+*.aep
+*.aepx
+*.mogrt
+*.epr
+*.ffx
+.DS_Store
+Thumbs.db
+SK Analysis Cache/
+SK Media/
+SK Temporary/

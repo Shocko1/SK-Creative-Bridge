@@ -1,0 +1,54 @@
+{
+  "id": "local.editwithai.sk.uxp",
+  "name": "SK\u200b",
+  "version": "0.5.11",
+  "main": "index.html",
+  "manifestVersion": 5,
+  "host": {
+    "app": "premierepro",
+    "minVersion": "26.5.0",
+    "data": {
+      "apiVersion": 2,
+      "loadEvent": "startup"
+    }
+  },
+  "requiredPermissions": {
+    "localFileSystem": "plugin",
+    "network": {
+      "domains": [
+        "ws://localhost/",
+        "ws://localhost:56321/",
+        "ws://localhost:56321/uxp-ws",
+        "ws://localhost:56322/",
+        "ws://localhost:56322/uxp-ws",
+        "ws://localhost:56323/",
+        "ws://localhost:56323/uxp-ws",
+        "ws://localhost:56324/",
+        "ws://localhost:56324/uxp-ws",
+        "ws://localhost:56325/",
+        "ws://localhost:56325/uxp-ws",
+        "http://localhost/",
+        "ws://127.0.0.1/",
+        "ws://127.0.0.1:56321/",
+        "ws://127.0.0.1:56321/uxp-ws",
+        "ws://127.0.0.1:56322/",
+        "ws://127.0.0.1:56322/uxp-ws",
+        "ws://127.0.0.1:56323/",
+        "ws://127.0.0.1:56323/uxp-ws",
+        "ws://127.0.0.1:56324/",
+        "ws://127.0.0.1:56324/uxp-ws",
+        "ws://127.0.0.1:56325/",
+        "ws://127.0.0.1:56325/uxp-ws"
+      ]
+    }
+  },
+  "entrypoints": [
+    {
+      "id": "status-sk",
+      "type": "command",
+      "label": {
+        "default": "Check SK status"
+      }
+    }
+  ]
+}

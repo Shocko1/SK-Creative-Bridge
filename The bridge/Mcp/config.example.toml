@@ -1,0 +1,3 @@
+[mcp_servers.sk]
+command = '<path-to-repo>/Tools/In use/Node/node.exe'
+args = ['<path-to-repo>/The bridge/Mcp/server.cjs']

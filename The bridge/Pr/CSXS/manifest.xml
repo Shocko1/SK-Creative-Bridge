@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExtensionManifest Version="7.0" ExtensionBundleId="local.editwithai.premiere.bridge" ExtensionBundleVersion="0.5.0" ExtensionBundleName="SK">
+ <ExtensionList>
+  <Extension Id="local.editwithai.premiere.bridge.panel" Version="0.5.0"/>
+  <Extension Id="local.editwithai.premiere.bridge.startup" Version="0.5.0"/>
+ </ExtensionList>
+ <ExecutionEnvironment><HostList><Host Name="PPRO" Version="[26.5,99.9]"/></HostList><LocaleList><Locale Code="All"/></LocaleList><RequiredRuntimeList><RequiredRuntime Name="CSXS" Version="9.0"/></RequiredRuntimeList></ExecutionEnvironment>
+ <DispatchInfoList>
+  <Extension Id="local.editwithai.premiere.bridge.startup">
+   <DispatchInfo>
+    <Resources><MainPath>./startup.html</MainPath><CEFCommandLine><Parameter>--enable-nodejs</Parameter><Parameter>--mixed-context</Parameter></CEFCommandLine></Resources>
+    <Lifecycle><AutoVisible>false</AutoVisible><StartOn><Event>com.adobe.csxs.events.ApplicationActivate</Event></StartOn></Lifecycle>
+    <UI><Type>Custom</Type><Geometry><Size><Height>100</Height><Width>100</Width></Size></Geometry></UI>
+   </DispatchInfo>
+  </Extension>
+  <Extension Id="local.editwithai.premiere.bridge.panel">
+   <DispatchInfo>
+    <Resources><MainPath>./index.html</MainPath><CEFCommandLine><Parameter>--enable-nodejs</Parameter><Parameter>--mixed-context</Parameter></CEFCommandLine></Resources>
+    <Lifecycle><AutoVisible>true</AutoVisible></Lifecycle>
+    <UI><Type>Panel</Type><Menu>SK</Menu><Geometry><Size><Height>220</Height><Width>360</Width></Size></Geometry></UI>
+   </DispatchInfo>
+  </Extension>
+ </DispatchInfoList>
+</ExtensionManifest>

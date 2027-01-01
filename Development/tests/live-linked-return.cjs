@@ -1,0 +1,52 @@
+'use strict';
+// Use only a verified synthetic linked fixture under SK scratch. No active operator documents.
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),cp=require('node:child_process'),crypto=require('node:crypto');
+const [root,source,expected]=process.argv.slice(2);
+const local=require('node:module').createRequire(path.join(root,'The bridge/shared/cli.cjs'));
+const tr=local('./transport.cjs'),{guarded}=local('./quiet-boundary.cjs'),{PNG}=local('../Pr/vendor/pngjs');
+const scratch=fs.realpathSync(path.join(root,'One time use things')),ref=fs.realpathSync(source);
+const py=path.join(root,'Tools/In use/Python/python.exe');
+const stamp=f=>crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+const delay=ms=>new Promise(r=>setTimeout(r,ms));
+async function main(){
+ assert.equal(path.dirname(ref),scratch);
+ assert.match(path.basename(ref),/^art-[A-Za-z0-9]{6}$/);
+ const file=path.join(ref,'SK Test.prproj');
+ assert.equal(stamp(file),expected);
+ const initial=await tr.state('pr');
+ assert.ok(initial.connected&&!initial.projectPath&&initial.dirty!==true&&initial.uxpReady);
+ const post=(route,p)=>tr.request('pr','/'+route,p,initial.sessionId,90000);
+ const empty=await post('project',{action:'status'});
+ assert.ok(empty.status==='success'&&!empty.projectPath&&empty.unsavedDocument===false);
+ const dir=fs.mkdtempSync(path.join(scratch,'linked-return-')),projectPath=path.join(dir,'SK Test.prproj');
+ const log=r=>{const x=JSON.stringify(r);console.log(x);fs.appendFileSync(path.join(dir,'result.ndjson'),x+'\n')};
+ fs.copyFileSync(file,projectPath,fs.constants.COPYFILE_EXCL);
+ log({dir,expected});
+ const opened=JSON.parse(cp.execFileSync(py,['-I','-B',path.join(root,'The bridge/shared/quiet_launch.py'),'pr','--project',projectPath,'--timeout','80'],{encoding:'utf8',windowsHide:true,timeout:112000}));
+ log({open:opened.status,code:opened.code,visible:opened.projectOpen?.visibleMs,foreground:opened.projectOpen?.foregroundMs,minimized:opened.minimized,focusFree:opened.openFocusFree,released:opened.hooksReleased});
+ assert.ok(opened.status==='success'&&opened.minimized&&opened.hooksReleased);
+ const s=await tr.state('pr');assert.equal(s.sessionId,initial.sessionId);assert.equal(s.projectPath,projectPath);
+ assert.ok(s.sequenceId&&s.documentId);
+ const frames=[.25,4.25,4.75,5.25].map((seconds,i)=>({seconds,outputPath:path.join(dir,'read-'+i+'.png')}));
+ const r=await post('frames',{target:{projectPath,sequenceId:s.sequenceId},frames,width:540,height:960,operationId:path.basename(dir)});
+ log({frames:r.status,code:r.code,retries:r.receipts?.map(i=>i.pendingRetries||0)});
+ assert.equal(r.status,'success');
+ const changes=frames.map(({outputPath},i)=>{
+  const a=PNG.sync.read(fs.readFileSync(outputPath)).data,b=PNG.sync.read(fs.readFileSync(path.join(ref,'b-'+i+'.png'))).data;
+  assert.equal(a.length,b.length);let changed=0;
+  for(let k=0;k<a.length;k+=4)if(Math.max(...[0,1,2].map(c=>Math.abs(a[k+c]-b[k+c])))>6)changed++;
+  return changed;
+ });
+ log({changes});assert.ok(changes.every(n=>n<20));
+ const v=await guarded('pr',()=>post('project',{action:'close',projectPath,documentId:s.documentId}),{requireQuiet:true});
+ log({closed:v.closed,code:v.code,proof:v.saveEvidence?.after?.sha256,window:v.window});
+ assert.ok(v.closed&&v.saveEvidence?.after?.sha256===stamp(projectPath)&&v.window?.hooksReleased);
+ await delay(2600);
+ const after=await tr.state('pr');
+ log({ready:after.connected,code:after.code,status:after.readiness});
+ assert.ok(after.connected&&after.uxpReady&&!after.projectPath&&after.sessionId===s.sessionId);
+ const c=await post('project',{action:'status'});assert.ok(c.status==='success'&&!c.projectPath&&c.unsavedDocument===false);
+ assert.equal(stamp(file),expected);
+ log({complete:true,verifiedHome:true,originalIntact:true});
+}
+main().catch(e=>{console.error(e.message,e.stack?.split('\n')[1]);process.exitCode=1}).finally(tr.close);

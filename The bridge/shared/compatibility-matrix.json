@@ -1,0 +1,435 @@
+{
+  "schemaVersion": 2,
+  "minStable": "26.5",
+  "eligibleFamilies": ["26.5.*","27.*"],
+  "exclude": [
+    "beta",
+    "preview",
+    "prerelease"
+  ],
+  "unlisted": "Inspect documented capabilities and verify readback. Do not enable undocumented operations without a fixture.",
+  "evidence": [
+    {
+      "app": "pr",
+      "fileVersion": "27.0.1.7",
+      "hostVersion": "27.0.1",
+      "verified": [
+        "empty import",
+        "same-ID replay",
+        "save boolean true",
+        "close and reopen",
+        "sequence creation",
+        "single placement and reopen",
+        "5,224 timeline items, resumed four native batches and reopened",
+        "3 caption tracks and 6 imported cues",
+        "1080x1920 60 fps sequence and exported media",
+        "Save As, library copy across same-name projects, sequence preset",
+        "static Lumetri inspection, opacity keys and video slip",
+        "centered legacy video transition add, change and remove",
+        "1 picture and 3 audio streams, linked cut and Dynamic Link recovery",
+        "relink and proxy attach with wrong source rejection",
+        "integrated 4 s vertical 1V+3A, neighboring clip, six cues, Lumetri and decoded output",
+        "SK UXP 0.5.5 last-document close with dirty prompt enabled, two Home readbacks in the same session",
+        "SK 0.5.5 zero-sequence save, UXP close, Home and reopen with four imports and a replay",
+        "161 envelopes, 644 volume keys retained after reopen and eight decoded level checks",
+        "Saved linked title, MCP to CLI operation replay, two decoded 360-frame deliveries",
+        "27.0.1.7 minimized startup may leave an empty dark Home surface. An open project restored the workspace. User panel content and dock beside Effect Controls verified after restart.",
+        "Six stereo stems, separate offset and three retained post-cut link sets, verified after reopen and decoded sound check"
+      ],
+      "coldLaunchFocusFree": false,
+      "actions": [
+        "project.status",
+        "project.create",
+        "project.open",
+        "project.save",
+        "project.close",
+        "project.create-bin",
+        "project.import-media",
+        "project.import-comp",
+        "project.tree",
+        "sequence.create-empty",
+        "timeline.inspect",
+        "timeline.place",
+        "frames.preview",
+        "export.start",
+        "export.status",
+        "effects.catalog",
+        "markers.findOne",
+        "markers.add",
+        "markers.list",
+        "linked.inspect",
+        "linked.preview",
+        "linked.cut",
+        "batch.insert",
+        "batch.preflight",
+        "history.create",
+        "library.index",
+        "library.inspect",
+        "library.list-media",
+        "library.list-offline",
+        "library.proxy-status",
+        "library.preview-relink",
+        "library.preview-proxy",
+        "library.open-library",
+        "library.focus-project",
+        "library.save-as",
+        "library.import-sequences",
+        "library.duplicate-sequence",
+        "library.update-settings",
+        "library.create-preset",
+        "library.relink",
+        "library.attach-proxy",
+        "precision.captions",
+        "precision.inspect-keys",
+        "precision.set-keys",
+        "precision.inspect-speed",
+        "precision.slip-video",
+        "precision.add-transition",
+        "precision.update-transition",
+        "precision.remove-transition",
+        "precision.inspect-transitions",
+        "captions.insert",
+        "effects.inspect",
+        "effects.parameters",
+        "effects.add",
+        "audio.preview-duck",
+        "audio.duck-audio"
+      ],
+      "qualificationSha256": "27fb0d4d97729d5b67d1c9125832f648c788ead276d2715edb8ed779c089d237"
+    },
+    {
+      "app": "ae",
+      "fileVersion": "27.0.1.10",
+      "hostVersion": "27.0.1x10",
+      "verified": [
+        "create",
+        "composition",
+        "layers",
+        "property read/preview/write",
+        "replay",
+        "save and reopen",
+        "PNG",
+        "3,000 keys and seven sampled PNGs",
+        "editable bilingual title, animated Bezier, effects, masks, marker, FFX and MOGRT",
+        "aerender by queue index, decoded TIFF with alpha, targeted cancellation",
+        "native composition updated in Premiere on real Dynamic Link footage",
+        "Editable Arabic title, animated mask and second effect at 71 visible via Premiere Dynamic Link",
+        "27.0.1.10 native Warp Stabilizer, configured and no-viewer trials, plus editable 2D recovery. All 16 samples per accepted trial matched on reopen.",
+        "SK panel content and Effect Controls adjacency in the active workspace verified after restart. Real Dynamic Link GUID from a saved nested composition provided to AME."
+      ],
+      "coldLaunchFocusFree": false,
+      "actions": [
+        "project.status",
+        "project.create",
+        "project.open",
+        "project.save",
+        "project.close",
+        "project.importProject",
+        "project.items",
+        "composition.addComposition",
+        "composition.compositions",
+        "composition.composition",
+        "composition.renderTemplates",
+        "composition.createRenderTarget",
+        "composition.exportTemplate",
+        "layer.addLayers",
+        "layer.layer",
+        "layer.effects",
+        "layer.addEffect",
+        "layer.applyPreset",
+        "layer.setTransform",
+        "property.inspectTree",
+        "property.readProperty",
+        "property.setProperty",
+        "property.readKeys",
+        "property.editKeys",
+        "preview.frame",
+        "render.start",
+        "render.status",
+        "render.cancel",
+        "text.updateText",
+        "mask.addMask",
+        "mask.masks",
+        "text.inspectText",
+        "text.addTextAnimator",
+        "layer.editEffect",
+        "layer.stabilizeLayer",
+        "layer.stabilizationStatus",
+        "layer.applyMotionSolution"
+      ]
+    },
+    {
+      "app": "me",
+      "fileVersion": "27.0.1.6",
+      "verified": [
+        "BridgeTalk status and preset enumeration",
+        "20 separate full-file transcodes, decoded output checks, reconnect to existing job",
+        "Nested blue AE fixture, four frames via alpha intermediate, HD picture only and Match Source stereo with decoded silence",
+        "Direct H.264 composition via addDLToBatch. Isolated queue started after visual review of the one matching job. Saved comp 17 of two Twins. 120 decoded frames at 640x360 30 fps, 12 matched blue samples."
+      ],
+      "actions": [
+        "queue.status",
+        "queue.capabilities",
+        "queue.presets",
+        "export.transcode",
+        "export.status",
+        "export.composition"
+      ],
+      "coldLaunchFocusFree": false
+    },
+    {
+      "app": "pr",
+      "fileVersion": "26.5.4.3",
+      "hostVersion": "26.5.4",
+      "verified": [
+        "SK on Home, CEP and UXP 0.5.5 over local WebSocket",
+        "boolean save after creation, four media types, replayed import and reopen",
+        "linked video plus three stereo tracks, retained neighbor, two verified link groups",
+        "three caption tracks, six fixture cues and Lumetri after reopen",
+        "vertical H.264 export, 240 decoded frames at 60 fps and stereo",
+        "normal program exit, no matching crash records in the sampled interval",
+        "SK 0.5.5 zero-sequence save, UXP close, Home and reopen with four imports and a replay",
+        "161 envelopes, 644 volume keys within one adjacent float after reopen, exact timing and eight decoded level checks"
+      ],
+      "qualificationSha256": "7bbf7d36c745d878491bba8a4c8e5ba0e2c38703fd2bf7baa1afcde7cd242e03",
+      "coldLaunchFocusFree": false,
+      "actions": [
+        "project.status",
+        "project.create",
+        "project.open",
+        "project.close",
+        "project.tree",
+        "project.create-bin",
+        "project.import-media",
+        "timeline.inspect",
+        "timeline.place",
+        "precision.captions",
+        "linked.inspect",
+        "linked.preview",
+        "linked.cut",
+        "effects.catalog",
+        "effects.inspect",
+        "effects.add",
+        "frames.preview",
+        "export.start",
+        "project.save",
+        "audio.preview-duck",
+        "audio.duck-audio"
+      ]
+    },
+    {
+      "app": "ae",
+      "fileVersion": "26.5.4.3",
+      "hostVersion": "26.5.4x3",
+      "verified": [
+        "Hidden adapter after panel close and native empty-project exit",
+        "Four separate fresh projects with save and reopen",
+        "Mixed Arabic and English text, animator, animated Bezier mask and markers",
+        "Effect occurrence, property edit and expression template",
+        "Import of an asset project without modifying source",
+        "Nested duplicate name, rejected wrong target and four verified blue TIFF frames from queue index 1, comp 17"
+      ],
+      "coldLaunchFocusFree": false,
+      "actions": [
+        "project.status",
+        "project.create",
+        "project.open",
+        "project.close",
+        "project.save",
+        "project.createFolder",
+        "project.items",
+        "project.updateItem",
+        "project.importProject",
+        "composition.addComposition",
+        "composition.renderTemplates",
+        "composition.createRenderTarget",
+        "layer.addLayers",
+        "layer.addEffect",
+        "layer.editEffect",
+        "text.updateText",
+        "text.fonts",
+        "text.inspectText",
+        "text.addTextAnimator",
+        "mask.addMask",
+        "mask.masks",
+        "property.readProperty",
+        "property.setProperty",
+        "property.editKeys",
+        "property.readKeys",
+        "property.expressionTemplate",
+        "property.inspectExpression",
+        "preview.frame",
+        "render.start",
+        "render.status"
+      ],
+      "testLogSha256": {
+        "effects": "25963b47abf08134934f331584ccdf3fd057d616420bdd2c0ddd9687db98aa31",
+        "importProject": "1354f6e44687e9361b138dca732ce9104db3297a3e2a267ed05c1075606bd7c0",
+        "targets": "2df0c355a911fbe34bb216578d2932bc314af7726e4edf5003a46305bd352e63",
+        "visuals": "f75ea822429aadfed7fa397a49ec780d7fdb86fb1055b210ac7d69931462c9c6"
+      }
+    },
+    {
+      "app": "me",
+      "fileVersion": "26.5.4.3",
+      "verified": [
+        "BridgeTalk status and preset inspection on running 26.5.4.3",
+        "one individual verified file transcode and replay",
+        "four-frame nested AE composition with exact preset, blue frame readback and verified silent output via ProRes intermediate",
+        "normal program exit, no matching crash records in the sampled interval"
+      ],
+      "actions": [
+        "queue.status",
+        "queue.capabilities",
+        "queue.presets",
+        "export.transcode",
+        "export.status"
+      ],
+      "coldLaunchFocusFree": false
+    }
+  ],
+  "unverified": [
+    "direct AE queue on 26.5 and unqualified pairs",
+    "new undocumented razor builds",
+    "global queue start, automated start of enqueued compositions, queueInAME, other formats and direct build pairs",
+    "native caption styling",
+    "unrestricted Dynamic Link parity across effects and blends",
+    "uninterrupted six-hour Adobe encoding job",
+    "cold launch without focus changes",
+    "visual Home content after a minimized startup or a last-document close",
+    "agent-client scheduler return in a separate conversation"
+  ],
+  "premiere": {
+    "qeLinkedRazor": {
+      "verifiedBuilds": [
+        "26.5.3.7",
+        "26.5.4.3",
+        "27.0.0.88",
+        "27.0.1.7"
+      ],
+      "eligibleFamilies": [
+        "26.5.*",
+        "27.*"
+      ]
+    },
+    "nativeLinkedRazor": {
+      "verifiedBuilds": []
+    },
+    "booleanSave": {
+      "verifiedBuilds": [
+        "26.5.4.3",
+        "27.0.1.7"
+      ],
+      "eligibleFamilies": [
+        "26.5.*",
+        "27.*"
+      ]
+    },
+    "coldLaunchCorrection": {
+      "verifiedBuilds": [
+        "26.5.4.3",
+        "27.0.1.7"
+      ],
+      "eligibleFamilies": [
+        "26.5.*",
+        "27.*"
+      ]
+    },
+    "linkedSpeed": {
+      "verifiedPairs": [
+        { "build": "27.0.1.7", "worker": "0.5.10", "modes": ["2x-forward", "1x-reverse"] },
+        { "build": "27.0.1.7", "worker": "0.5.11",
+          "modes": ["2x-forward", "1x-reverse", "0.5x-forward", "1.5x-forward", "3x-forward", "2x-reverse"],
+          "decodedOnThisWorker": ["0.5x-forward"] }
+      ],
+      "eligibleFamilies": [
+        "27.*"
+      ],
+      "conditions": "Explicit QE only, full linked source, no time remap, ripple or pitch preservation. Modes are observed timeline paths. Decoded output and local clock qualification are separate evidence."
+    },
+    "uxpLastClose": {
+      "verifiedPairs": [
+        { "build": "26.5.4.3", "worker": "0.5.5" },
+        { "build": "27.0.1.7", "worker": "0.5.5" },
+        { "build": "27.0.1.7", "worker": "0.5.10" },
+        { "build": "27.0.1.7", "worker": "0.5.11" }
+      ],
+      "verifiedBuilds": [
+        "26.5.4.3",
+        "27.0.1.7"
+      ],
+      "eligibleFamilies": [
+        "26.5.*",
+        "27.*"
+      ]
+    }
+  },
+  "afterEffects": {
+    "queueInAME": {
+      "verifiedPairs": [],
+      "historicalOnly": [
+        "27.0x78"
+      ],
+      "mode": "enqueue-only",
+      "alternative": [
+        "ae.composition.createRenderTarget",
+        "ae.render.start",
+        "ae.render.status",
+        "local.media.pack-frames",
+        "me.export.transcode",
+        "me.export.status"
+      ]
+    },
+    "directComposition": {
+      "action": "me.export.composition",
+      "mode": "enqueue-only",
+      "dedicatedMode": "verified-closed-start",
+      "dedicatedEvidence": {"date":"2026-12-28","decodedFrames":120,"requires":"closed AME, verified empty queue, exclusive session and no input change"},
+      "method": "addDLToBatch",
+      "supportedFormats": [
+        "H.264",
+        "HEVC (H.265)",
+        "QuickTime",
+        "MXF OP1a",
+        "AVI",
+        "Animated GIF",
+        "Waveform Audio",
+        "MP3",
+        "AIFF"
+      ],
+      "eligibleFamilies": [
+        "27.*"
+      ],
+      "verifiedPairs": [
+        {
+          "afterEffects": "27.0.1.10",
+          "mediaEncoder": "27.0.1.6",
+          "premiere": "27.0.1.7",
+          "format": "H.264",
+          "videoCodec": "h264",
+          "modes": ["dedicated","enqueue-only"],
+          "presetSha256": "8e146441a78703d87cae8ef02f874fd7e1313a07d51257da6703961dca13893c",
+          "outputSha256": "4ae2b78559431b3593b47f3fdc67fdcf98baaf0699469782d780e2b634683161"
+        },
+        {
+          "afterEffects": "27.0.1.10",
+          "mediaEncoder": "27.0.1.6",
+          "premiere": "27.0.1.7",
+          "format": "QuickTime",
+          "videoCodec": "prores",
+          "videoCodecTag": "apcn",
+          "modes": ["dedicated"],
+          "presetSha256": "dafaae6b90706be994597010f58bdf3369cd093e9f9b6820b83e5c721ac48741",
+          "outputSha256": "4954683c3912956b4ffd1d992ebb97777c577bb31d6f429257b96be88d4d505f"
+        }
+      ],
+      "requires": [
+        "saved document",
+        "exact GUID",
+        "isolated queue with auto-start and shutdown off",
+        "review before Start Queue for an existing session",
+        "decoded delivery"
+      ]
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "adobe_help",
+  "description": "Browse actions, check one schema, or request paged live capability flags with capabilities=true.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "app": {
+        "enum": [
+          "pr",
+          "ae",
+          "me",
+          "all",
+          "local"
+        ]
+      },
+      "topic": {
+        "type": "string",
+        "minLength": 1
+      },
+      "action": {
+        "type": "string",
+        "minLength": 1
+      },
+      "live": {
+        "type": "boolean"
+      },
+      "capabilities": {
+        "type": "boolean"
+      },
+      "offset": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": false
+  }
+}

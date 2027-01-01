@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 2,
+  "node": "Tools/In use/Node/node.exe",
+  "python": "Tools/In use/Python/python.exe",
+  "ffmpeg": "Tools/In use/FFmpeg/bin/ffmpeg.exe",
+  "ffprobe": "Tools/In use/FFmpeg/bin/ffprobe.exe",
+  "cameraPython": "The bridge/Ae/env/Scripts/python.exe",
+  "captionAdapter": "Tools/Project/analysis/captions.cjs",
+  "mediaAnalysis": "Tools/Project/analysis/media.cjs",
+  "motionPlace": "Tools/Project/motion/place.cjs"
+}

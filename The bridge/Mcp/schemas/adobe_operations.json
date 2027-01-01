@@ -1,0 +1,68 @@
+{
+  "name": "adobe_operations",
+  "description": "Inspect receipts or reconcile a dispatch. Undo/redo for captured history preview a separate file. Supply its plan as confirm only to authorize creation. The live project is untouched.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "app": {
+        "enum": [
+          "pr",
+          "ae",
+          "me",
+          "all",
+          "local"
+        ]
+      },
+      "projectPath": {
+        "type": "string",
+        "minLength": 1
+      },
+      "action": {
+        "enum": [
+          "list",
+          "status",
+          "wait",
+          "audit-applying",
+          "reconcile",
+          "undo",
+          "redo",
+          "checkpoint-restore"
+        ]
+      },
+      "confirm": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "id": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,99}$"
+      },
+      "phase": {
+        "enum": [
+          "preview",
+          "apply"
+        ]
+      },
+      "waitMs": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 30000
+      },
+      "offset": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "annotations": {
+    "readOnlyHint": false,
+    "openWorldHint": false
+  }
+}

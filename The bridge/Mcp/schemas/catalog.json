@@ -1,0 +1,7584 @@
+{
+  "pr.project.status": {
+    "action": "pr.project.status",
+    "app": "pr",
+    "topic": "project",
+    "route": "/project",
+    "verb": "status",
+    "scope": "none",
+    "access": "read",
+    "description": "pr.project.status",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.library.index": {
+    "action": "pr.library.index",
+    "app": "pr",
+    "topic": "library",
+    "route": "/library",
+    "verb": "index",
+    "scope": "project",
+    "access": "read",
+    "description": "Read the active project by path and GUID. A preview checks all references without changing them.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.library.inspect": {
+    "action": "pr.library.inspect",
+    "app": "pr",
+    "topic": "library",
+    "route": "/library",
+    "verb": "inspect",
+    "scope": "project",
+    "access": "read",
+    "description": "Read the active project by path and GUID. A preview checks all references without changing them.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sequenceId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "sequenceId"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.library.list-media": {
+    "action": "pr.library.list-media",
+    "app": "pr",
+    "topic": "library",
+    "route": "/library",
+    "verb": "list-media",
+    "scope": "project",
+    "access": "read",
+    "description": "Read the active project by path and GUID. A preview checks all references without changing them.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.library.list-offline": {
+    "action": "pr.library.list-offline",
+    "app": "pr",
+    "topic": "library",
+    "route": "/library",
+    "verb": "list-offline",
+    "scope": "project",
+    "access": "read",
+    "description": "Read the active project by path and GUID. A preview checks all references without changing them.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.library.proxy-status": {
+    "action": "pr.library.proxy-status",
+    "app": "pr",
+    "topic": "library",
+    "route": "/library",
+    "verb": "proxy-status",
+    "scope": "project",
+    "access": "read",
+    "description": "Read the active project by path and GUID. A preview checks all references without changing them.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "itemGuid": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "itemGuid"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.library.preview-relink": {
+    "action": "pr.library.preview-relink",
+    "app": "pr",
+    "topic": "library",
+    "route": "/library",
+    "verb": "preview-relink",
+    "scope": "project",
+    "access": "read",
+    "description": "Read the active project by path and GUID. A preview checks all references without changing them.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "itemGuid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourcePath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expectedSha256": {
+          "type": "string",
+          "minLength": 1
+        },
+        "allowContentChange": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "itemGuid",
+        "sourcePath"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.library.preview-proxy": {
+    "action": "pr.library.preview-proxy",
+    "app": "pr",
+    "topic": "library",
+    "route": "/library",
+    "verb": "preview-proxy",
+    "scope": "project",
+    "access": "read",
+    "description": "Read the active project by path and GUID. A preview checks all references without changing them.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "itemGuid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourcePath": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "itemGuid",
+        "sourcePath"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.library.open-library": {
+    "action": "pr.library.open-library",
+    "app": "pr",
+    "topic": "library",
+    "route": "/library",
+    "verb": "open-library",
+    "scope": "tree",
+    "access": "edit",
+    "description": "Use the matching library index revision. Reread target identity after any tab change or Save As.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sourcePath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "projectGuid": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "sourcePath"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.library.focus-project": {
+    "action": "pr.library.focus-project",
+    "app": "pr",
+    "topic": "library",
+    "route": "/library",
+    "verb": "focus-project",
+    "scope": "tree",
+    "access": "edit",
+    "description": "Use the matching library index revision. Reread target identity after any tab change or Save As.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sourcePath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "otherGuid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "otherSequenceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "projectGuid": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "sourcePath",
+        "otherGuid",
+        "otherSequenceId"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.library.save-as": {
+    "action": "pr.library.save-as",
+    "app": "pr",
+    "topic": "library",
+    "route": "/library",
+    "verb": "save-as",
+    "scope": "tree",
+    "access": "edit",
+    "description": "Use the matching library index revision. Reread target identity after any tab change or Save As.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "outputPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "projectGuid": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "outputPath"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.library.import-sequences": {
+    "action": "pr.library.import-sequences",
+    "app": "pr",
+    "topic": "library",
+    "route": "/library",
+    "verb": "import-sequences",
+    "scope": "tree",
+    "access": "edit",
+    "description": "Use the matching library index revision. Reread target identity after any tab change or Save As.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sourcePath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sequenceIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "sourceGuid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "projectGuid": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "sourcePath",
+        "sequenceIds"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.library.duplicate-sequence": {
+    "action": "pr.library.duplicate-sequence",
+    "app": "pr",
+    "topic": "library",
+    "route": "/library",
+    "verb": "duplicate-sequence",
+    "scope": "tree",
+    "access": "edit",
+    "description": "Use the matching library index revision. Reread target identity after any tab change or Save As.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sequenceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "projectGuid": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "sequenceId"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.library.extract-range": {
+    "action": "pr.library.extract-range",
+    "app": "pr",
+    "topic": "library",
+    "route": "/library",
+    "verb": "extract-range",
+    "scope": "tree",
+    "access": "edit",
+    "description": "Use the matching library index revision. Reread target identity after any tab change or Save As.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sequenceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inTicks": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outTicks": {
+          "type": "string",
+          "minLength": 1
+        },
+        "projectGuid": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "sequenceId",
+        "inTicks",
+        "outTicks"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.library.update-settings": {
+    "action": "pr.library.update-settings",
+    "app": "pr",
+    "topic": "library",
+    "route": "/library",
+    "verb": "update-settings",
+    "scope": "tree",
+    "access": "edit",
+    "description": "Use the matching library index revision. Reread target identity after any tab change or Save As.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sequenceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "settings": {
+          "type": "object"
+        },
+        "projectGuid": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "sequenceId",
+        "settings"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.library.create-preset": {
+    "action": "pr.library.create-preset",
+    "app": "pr",
+    "topic": "library",
+    "route": "/library",
+    "verb": "create-preset",
+    "scope": "tree",
+    "access": "edit",
+    "description": "Use the matching library index revision. Reread target identity after any tab change or Save As.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "presetPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "projectGuid": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "name",
+        "presetPath"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.library.relink": {
+    "action": "pr.library.relink",
+    "app": "pr",
+    "topic": "library",
+    "route": "/library",
+    "verb": "relink",
+    "scope": "tree",
+    "access": "edit",
+    "description": "Use the matching library index revision. Reread target identity after any tab change or Save As.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "itemGuid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourcePath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previewRevision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expectedSha256": {
+          "type": "string",
+          "minLength": 1
+        },
+        "allowContentChange": {
+          "type": "boolean"
+        },
+        "projectGuid": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "itemGuid",
+        "sourcePath",
+        "previewRevision"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.library.attach-proxy": {
+    "action": "pr.library.attach-proxy",
+    "app": "pr",
+    "topic": "library",
+    "route": "/library",
+    "verb": "attach-proxy",
+    "scope": "tree",
+    "access": "edit",
+    "description": "Use the matching library index revision. Reread target identity after any tab change or Save As.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "itemGuid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourcePath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previewRevision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "projectGuid": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "itemGuid",
+        "sourcePath",
+        "previewRevision"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.project.tree": {
+    "action": "pr.project.tree",
+    "app": "pr",
+    "topic": "project",
+    "route": "/project",
+    "verb": "tree",
+    "scope": "project",
+    "access": "read",
+    "description": "pr.project.tree",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "binId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.project.create": {
+    "action": "pr.project.create",
+    "app": "pr",
+    "topic": "project",
+    "route": "/project",
+    "verb": "create",
+    "scope": "project",
+    "access": "edit",
+    "description": "pr.project.create",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.project.open": {
+    "action": "pr.project.open",
+    "app": "pr",
+    "topic": "project",
+    "route": "/project",
+    "verb": "open",
+    "scope": "project",
+    "access": "edit",
+    "description": "pr.project.open",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.project.close": {
+    "action": "pr.project.close",
+    "app": "pr",
+    "topic": "project",
+    "route": "/project",
+    "verb": "close",
+    "scope": "project",
+    "access": "edit",
+    "description": "pr.project.close",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.project.save": {
+    "action": "pr.project.save",
+    "app": "pr",
+    "topic": "project",
+    "route": "/project",
+    "verb": "save",
+    "scope": "project",
+    "access": "edit",
+    "description": "pr.project.save",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "captureRevision": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.project.create-bin": {
+    "action": "pr.project.create-bin",
+    "app": "pr",
+    "topic": "project",
+    "route": "/project",
+    "verb": "create-bin",
+    "scope": "tree",
+    "access": "edit",
+    "description": "pr.project.create-bin",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.project.import-media": {
+    "action": "pr.project.import-media",
+    "app": "pr",
+    "topic": "project",
+    "route": "/project",
+    "verb": "import-media",
+    "scope": "tree",
+    "access": "edit",
+    "description": "pr.project.import-media",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "binId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.project.rename-item": {
+    "action": "pr.project.rename-item",
+    "app": "pr",
+    "topic": "project",
+    "route": "/project",
+    "verb": "rename-item",
+    "scope": "tree",
+    "access": "edit",
+    "description": "pr.project.rename-item",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "itemId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "itemId",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.project.move-item": {
+    "action": "pr.project.move-item",
+    "app": "pr",
+    "topic": "project",
+    "route": "/project",
+    "verb": "move-item",
+    "scope": "tree",
+    "access": "edit",
+    "description": "pr.project.move-item",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "itemId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "itemId",
+        "binId"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.project.import-comp": {
+    "action": "pr.project.import-comp",
+    "app": "pr",
+    "topic": "project",
+    "route": "/project",
+    "verb": "import-comp",
+    "scope": "tree",
+    "access": "edit",
+    "description": "pr.project.import-comp",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sourcePath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "compName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "sourcePath",
+        "compName"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.sequence.create-empty": {
+    "action": "pr.sequence.create-empty",
+    "app": "pr",
+    "topic": "sequence",
+    "route": "/sequence",
+    "verb": "create-empty",
+    "scope": "project",
+    "access": "edit",
+    "description": "pr.sequence.create-empty",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourcePath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "presetPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expectedSettings": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.sequence.activate": {
+    "action": "pr.sequence.activate",
+    "app": "pr",
+    "topic": "sequence",
+    "route": "/sequence",
+    "verb": "activate",
+    "scope": "sequence",
+    "access": "edit",
+    "description": "pr.sequence.activate",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "expectedActiveSequenceId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "expectedActiveSequenceId"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.precision.capabilities": {
+    "action": "pr.precision.capabilities",
+    "app": "pr",
+    "topic": "precision",
+    "route": "/precision",
+    "verb": "capabilities",
+    "scope": "sequence",
+    "access": "read",
+    "description": "pr.precision.capabilities",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.precision.captions": {
+    "action": "pr.precision.captions",
+    "app": "pr",
+    "topic": "precision",
+    "route": "/precision",
+    "verb": "captions",
+    "scope": "sequence",
+    "access": "read",
+    "description": "pr.precision.captions",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.precision.transcript": {
+    "action": "pr.precision.transcript",
+    "app": "pr",
+    "topic": "precision",
+    "route": "/precision",
+    "verb": "transcript",
+    "scope": "sequence",
+    "access": "read",
+    "description": "pr.precision.transcript",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        }
+      },
+      "required": [
+        "nodeId"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.precision.discover-transitions": {
+    "action": "pr.precision.discover-transitions",
+    "app": "pr",
+    "topic": "precision",
+    "route": "/precision",
+    "verb": "discover-transitions",
+    "scope": "sequence",
+    "access": "read",
+    "description": "pr.precision.discover-transitions",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.precision.inspect-speed": {
+    "action": "pr.precision.inspect-speed",
+    "app": "pr",
+    "topic": "precision",
+    "route": "/precision",
+    "verb": "inspect-speed",
+    "scope": "sequence",
+    "access": "read",
+    "description": "pr.precision.inspect-speed",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "nodeId"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.precision.inspect-transitions": {
+    "action": "pr.precision.inspect-transitions",
+    "app": "pr",
+    "topic": "precision",
+    "route": "/precision",
+    "verb": "inspect-transitions",
+    "scope": "sequence",
+    "access": "read",
+    "description": "pr.precision.inspect-transitions",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "nodeId"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.precision.inspect-keys": {
+    "action": "pr.precision.inspect-keys",
+    "app": "pr",
+    "topic": "precision",
+    "route": "/precision",
+    "verb": "inspect-keys",
+    "scope": "sequence",
+    "access": "read",
+    "description": "pr.precision.inspect-keys",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "componentIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "propertyIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "propertyName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expectedMatchName": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "nodeId",
+        "componentIndex",
+        "propertyIndex",
+        "propertyName",
+        "expectedMatchName"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.audio.preview-duck": {
+    "action": "pr.audio.preview-duck",
+    "app": "pr",
+    "topic": "audio",
+    "route": "/precision",
+    "verb": "preview-duck",
+    "scope": "sequence",
+    "access": "read",
+    "description": "Preview first. Lower the selected background audio clip using sequence tick intervals OR another zero-based dialogue track (enabled clip bounds, not speech detection). Milliseconds default to 120 attack, 120 hold, 350 release and 200 merge. Existing keys are protected. Return details for source-time keys.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reductionDb": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 60
+        },
+        "intervals": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10000,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "startTicks",
+              "endTicks"
+            ],
+            "properties": {
+              "startTicks": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^(0|[1-9][0-9]{0,17})$"
+              },
+              "endTicks": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[1-9][0-9]{0,17}$"
+              }
+            }
+          }
+        },
+        "dialogueTrack": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "attackMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60000
+        },
+        "holdMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60000
+        },
+        "releaseMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60000
+        },
+        "mergeGapMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60000
+        }
+      },
+      "required": [
+        "nodeId",
+        "reductionDb"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.audio.duck-audio": {
+    "action": "pr.audio.duck-audio",
+    "app": "pr",
+    "topic": "audio",
+    "route": "/precision",
+    "verb": "duck-audio",
+    "scope": "sequence",
+    "access": "edit",
+    "description": "Preview first. Lower the selected background audio clip using sequence tick intervals OR another zero-based dialogue track (enabled clip bounds, not speech detection). Milliseconds default to 120 attack, 120 hold, 350 release and 200 merge. Existing keys are protected. Return details for source-time keys.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reductionDb": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 60
+        },
+        "intervals": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10000,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "startTicks",
+              "endTicks"
+            ],
+            "properties": {
+              "startTicks": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^(0|[1-9][0-9]{0,17})$"
+              },
+              "endTicks": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[1-9][0-9]{0,17}$"
+              }
+            }
+          }
+        },
+        "dialogueTrack": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "attackMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60000
+        },
+        "holdMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60000
+        },
+        "releaseMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60000
+        },
+        "mergeGapMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60000
+        },
+        "previewRevision": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "nodeId",
+        "reductionDb",
+        "previewRevision"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.precision.slip-video": {
+    "action": "pr.precision.slip-video",
+    "app": "pr",
+    "topic": "precision",
+    "route": "/precision",
+    "verb": "slip-video",
+    "scope": "sequence",
+    "access": "edit",
+    "description": "Picture-only slip after inspect-speed. Signed integer frames, preserve original audio and all links.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "frames": {
+          "type": "integer",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "previewRevision": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "nodeId",
+        "frames",
+        "previewRevision"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.precision.set-keys": {
+    "action": "pr.precision.set-keys",
+    "app": "pr",
+    "topic": "precision",
+    "route": "/precision",
+    "verb": "set-keys",
+    "scope": "sequence",
+    "access": "edit",
+    "description": "Numeric property-time keys. A range removes only keys in [startTicks,endTicks).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "componentIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "propertyIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "propertyName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expectedMatchName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previewRevision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "keys": {
+          "type": "array",
+          "maxItems": 2000
+        },
+        "range": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "nodeId",
+        "componentIndex",
+        "propertyIndex",
+        "propertyName",
+        "expectedMatchName",
+        "previewRevision",
+        "keys"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.precision.add-transition": {
+    "action": "pr.precision.add-transition",
+    "app": "pr",
+    "topic": "precision",
+    "route": "/transitions",
+    "verb": "add-transition",
+    "scope": "sequence",
+    "access": "edit",
+    "description": "Use the current inspect-transitions receipt. A centered transition requires both handles.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previewRevision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "edge": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cutTicks": {
+          "type": "string",
+          "minLength": 1
+        },
+        "matchName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "neighborNodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "singleSided": {
+          "type": "boolean"
+        },
+        "alignment": {
+          "type": "number"
+        },
+        "durationTicks": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "nodeId",
+        "previewRevision",
+        "edge",
+        "cutTicks",
+        "matchName",
+        "singleSided",
+        "alignment",
+        "durationTicks"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.precision.update-transition": {
+    "action": "pr.precision.update-transition",
+    "app": "pr",
+    "topic": "precision",
+    "route": "/transitions",
+    "verb": "update-transition",
+    "scope": "sequence",
+    "access": "edit",
+    "description": "Use the current inspect-transitions receipt. A centered transition requires both handles.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previewRevision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "edge": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cutTicks": {
+          "type": "string",
+          "minLength": 1
+        },
+        "matchName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "neighborNodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "singleSided": {
+          "type": "boolean"
+        },
+        "alignment": {
+          "type": "number"
+        },
+        "durationTicks": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "nodeId",
+        "previewRevision",
+        "edge",
+        "cutTicks",
+        "matchName",
+        "singleSided",
+        "alignment",
+        "durationTicks"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.precision.remove-transition": {
+    "action": "pr.precision.remove-transition",
+    "app": "pr",
+    "topic": "precision",
+    "route": "/transitions",
+    "verb": "remove-transition",
+    "scope": "sequence",
+    "access": "edit",
+    "description": "Use the current inspect-transitions receipt. A centered transition requires both handles.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previewRevision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "edge": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cutTicks": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "nodeId",
+        "previewRevision",
+        "edge",
+        "cutTicks"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.timeline.inspect": {
+    "action": "pr.timeline.inspect",
+    "app": "pr",
+    "topic": "timeline",
+    "route": "/timeline",
+    "verb": null,
+    "scope": "sequence",
+    "access": "read",
+    "description": "pr.timeline.inspect",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "number"
+        },
+        "end": {
+          "type": "number"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.parameters.inspect": {
+    "action": "pr.parameters.inspect",
+    "app": "pr",
+    "topic": "parameters",
+    "route": "/parameters",
+    "verb": null,
+    "scope": "sequence",
+    "access": "read",
+    "description": "pr.parameters.inspect",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "componentIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "propertyIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        }
+      },
+      "required": [
+        "nodeId"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.control.inspect": {
+    "action": "pr.control.inspect",
+    "app": "pr",
+    "topic": "control",
+    "route": "/control",
+    "verb": "inspect",
+    "scope": "sequence",
+    "access": "read",
+    "description": "pr.control.inspect",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.control.sequences": {
+    "action": "pr.control.sequences",
+    "app": "pr",
+    "topic": "control",
+    "route": "/control",
+    "verb": "sequences",
+    "scope": "sequence",
+    "access": "read",
+    "description": "pr.control.sequences",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.tracks.inspect": {
+    "action": "pr.tracks.inspect",
+    "app": "pr",
+    "topic": "tracks",
+    "route": "/tracks",
+    "verb": "inspect",
+    "scope": "sequence",
+    "access": "read",
+    "description": "pr.tracks.inspect",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.tracks.move": {
+    "action": "pr.tracks.move",
+    "app": "pr",
+    "topic": "tracks",
+    "route": "/tracks",
+    "verb": "move",
+    "scope": "sequence",
+    "access": "edit",
+    "description": "pr.tracks.move",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "operations": {
+          "type": "array",
+          "minItems": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "operations",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.edit.set": {
+    "action": "pr.edit.set",
+    "app": "pr",
+    "topic": "edit",
+    "route": "/edit",
+    "verb": null,
+    "scope": "sequence",
+    "access": "edit",
+    "description": "Edit numeric properties or keyframes against a timeline revision.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "operations": {
+          "type": "array",
+          "minItems": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "operations",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.timeline.place": {
+    "action": "pr.timeline.place",
+    "app": "pr",
+    "topic": "timeline",
+    "route": "/place",
+    "verb": null,
+    "scope": "sequence",
+    "access": "edit",
+    "description": "pr.timeline.place",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourcePath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start": {
+          "type": "number"
+        },
+        "duration": {
+          "type": "number"
+        },
+        "videoTrack": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "audioTrack": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "in": {
+          "type": "number"
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "sourcePath",
+        "start",
+        "duration",
+        "videoTrack",
+        "audioTrack"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.batch.preflight": {
+    "action": "pr.batch.preflight",
+    "app": "pr",
+    "topic": "batch",
+    "route": "/preflight",
+    "verb": null,
+    "scope": "sequence",
+    "access": "read",
+    "description": "pr.batch.preflight",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "clips": {
+          "type": "array",
+          "minItems": 1
+        },
+        "destination": {
+          "type": "object"
+        },
+        "markers": {
+          "type": "boolean"
+        },
+        "audio": {
+          "type": "object",
+          "properties": {
+            "trackCount": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 32
+            },
+            "channelMap": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 64,
+              "uniqueItems": true,
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 63
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "clips",
+        "destination"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.batch.insert": {
+    "action": "pr.batch.insert",
+    "app": "pr",
+    "topic": "batch",
+    "route": "/batch",
+    "verb": null,
+    "scope": "sequence",
+    "access": "edit",
+    "description": "pr.batch.insert",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "clips": {
+          "type": "array",
+          "minItems": 1
+        },
+        "destination": {
+          "type": "object"
+        },
+        "markers": {
+          "type": "boolean"
+        },
+        "audio": {
+          "type": "object",
+          "properties": {
+            "trackCount": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 32
+            },
+            "channelMap": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 64,
+              "uniqueItems": true,
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 63
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "clips",
+        "destination"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.captions.insert": {
+    "action": "pr.captions.insert",
+    "app": "pr",
+    "topic": "captions",
+    "route": "/captions",
+    "verb": null,
+    "scope": "sequence",
+    "access": "edit",
+    "description": "pr.captions.insert",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sourcePath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "sourcePath",
+        "reviewPath",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.effects.catalog": {
+    "action": "pr.effects.catalog",
+    "app": "pr",
+    "topic": "effects",
+    "route": "/effects",
+    "verb": "catalog",
+    "scope": "none",
+    "access": "read",
+    "description": "pr.effects.catalog",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "mediaType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        }
+      },
+      "required": [
+        "mediaType",
+        "query"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.effects.inspect": {
+    "action": "pr.effects.inspect",
+    "app": "pr",
+    "topic": "effects",
+    "route": "/effects",
+    "verb": "inspect",
+    "scope": "sequence",
+    "access": "read",
+    "description": "pr.effects.inspect",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "clip": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "clip"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.effects.parameters": {
+    "action": "pr.effects.parameters",
+    "app": "pr",
+    "topic": "effects",
+    "route": "/effects",
+    "verb": "parameters",
+    "scope": "sequence",
+    "access": "read",
+    "description": "pr.effects.parameters",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "clip": {
+          "type": "object"
+        },
+        "componentIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "expectedMatchName": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "clip",
+        "componentIndex",
+        "expectedMatchName"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.effects.saved-preset-status": {
+    "action": "pr.effects.saved-preset-status",
+    "app": "pr",
+    "topic": "effects",
+    "route": "/effects",
+    "verb": "saved-preset-status",
+    "scope": "none",
+    "access": "read",
+    "description": "Inspect an exact Premiere preset name. Discovery does not apply a preset.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.effects.add": {
+    "action": "pr.effects.add",
+    "app": "pr",
+    "topic": "effects",
+    "route": "/effects",
+    "verb": "add",
+    "scope": "sequence",
+    "access": "edit",
+    "description": "Use the catalog matchName for video or displayName for audio.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "clip": {
+          "type": "object"
+        },
+        "matchName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "clip"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.effects.set": {
+    "action": "pr.effects.set",
+    "app": "pr",
+    "topic": "effects",
+    "route": "/effects",
+    "verb": "set",
+    "scope": "sequence",
+    "access": "edit",
+    "description": "Supply index, name, expected and value for every parameter. Animated properties need the keyframe route.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "clip": {
+          "type": "object"
+        },
+        "componentIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "expectedMatchName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parameters": {
+          "type": "array",
+          "minItems": 1
+        }
+      },
+      "required": [
+        "clip",
+        "componentIndex",
+        "expectedMatchName",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.effects.remove": {
+    "action": "pr.effects.remove",
+    "app": "pr",
+    "topic": "effects",
+    "route": "/effects",
+    "verb": "remove",
+    "scope": "sequence",
+    "access": "edit",
+    "description": "Remove the exact non-intrinsic component on one clip.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "clip": {
+          "type": "object"
+        },
+        "componentIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "expectedMatchName": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "clip",
+        "componentIndex",
+        "expectedMatchName"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.control.locks": {
+    "action": "pr.control.locks",
+    "app": "pr",
+    "topic": "control",
+    "route": "/control",
+    "verb": "locks",
+    "scope": "sequence",
+    "access": "read",
+    "description": "pr.control.locks",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.control.workspaces": {
+    "action": "pr.control.workspaces",
+    "app": "pr",
+    "topic": "control",
+    "route": "/control",
+    "verb": "workspaces",
+    "scope": "sequence",
+    "access": "read",
+    "description": "pr.control.workspaces",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.items.inspect": {
+    "action": "pr.items.inspect",
+    "app": "pr",
+    "topic": "items",
+    "route": "/timeline-items",
+    "verb": "inspect",
+    "scope": "sequence",
+    "access": "read",
+    "description": "pr.items.inspect",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "sourceOnly": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "nodeIds"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.items.preview-remove": {
+    "action": "pr.items.preview-remove",
+    "app": "pr",
+    "topic": "items",
+    "route": "/timeline-items",
+    "verb": "preview-remove",
+    "scope": "sequence",
+    "access": "read",
+    "description": "pr.items.preview-remove",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "mode": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "nodeIds",
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.items.preview-clone-video": {
+    "action": "pr.items.preview-clone-video",
+    "app": "pr",
+    "topic": "items",
+    "route": "/timeline-items",
+    "verb": "preview-clone-video",
+    "scope": "sequence",
+    "access": "read",
+    "description": "pr.items.preview-clone-video",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start": {
+          "type": "number"
+        },
+        "videoTrack": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "nodeId",
+        "start",
+        "videoTrack"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.items.preview-ripple-delete": {
+    "action": "pr.items.preview-ripple-delete",
+    "app": "pr",
+    "topic": "items",
+    "route": "/timeline-items",
+    "verb": "preview-ripple-delete",
+    "scope": "sequence",
+    "access": "read",
+    "description": "pr.items.preview-ripple-delete",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "nodeIds"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.items.preview-replace-video": {
+    "action": "pr.items.preview-replace-video",
+    "app": "pr",
+    "topic": "items",
+    "route": "/timeline-items",
+    "verb": "preview-replace-video",
+    "scope": "sequence",
+    "access": "read",
+    "description": "pr.items.preview-replace-video",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "replacementNodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "carryPicture": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "replacementNodeId"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.items.remove": {
+    "action": "pr.items.remove",
+    "app": "pr",
+    "topic": "items",
+    "route": "/timeline-items",
+    "verb": "remove",
+    "scope": "sequence",
+    "access": "edit",
+    "description": "Use only after reviewing the matching preview, targets and linked audio.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "mode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "preservePeerIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "previewRevision": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "nodeIds",
+        "mode",
+        "previewRevision"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.items.clone-video": {
+    "action": "pr.items.clone-video",
+    "app": "pr",
+    "topic": "items",
+    "route": "/timeline-items",
+    "verb": "clone-video",
+    "scope": "sequence",
+    "access": "edit",
+    "description": "Use only after reviewing the matching preview, targets and linked audio.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start": {
+          "type": "number"
+        },
+        "videoTrack": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "previewRevision": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "nodeId",
+        "start",
+        "videoTrack",
+        "previewRevision"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.items.ripple-delete": {
+    "action": "pr.items.ripple-delete",
+    "app": "pr",
+    "topic": "items",
+    "route": "/timeline-items",
+    "verb": "ripple-delete",
+    "scope": "sequence",
+    "access": "edit",
+    "description": "Use only after reviewing the matching preview, targets and linked audio.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "previewRevision": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "nodeIds",
+        "previewRevision"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.markers.findOne": {
+    "action": "pr.markers.findOne",
+    "app": "pr",
+    "topic": "markers",
+    "route": "/markers",
+    "verb": "findOne",
+    "scope": "sequence",
+    "access": "read",
+    "description": "Find exactly one marker by its exact name. For a source marker set scope to source and supply the sourceItemId from the project tree. The default scope is sequence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "enum": [
+            "sequence",
+            "source"
+          ]
+        },
+        "sourceItemId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "required": [
+          "scope"
+        ],
+        "properties": {
+          "scope": {
+            "const": "source"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "sourceItemId"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "sourceItemId"
+          ]
+        }
+      }
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.markers.list": {
+    "action": "pr.markers.list",
+    "app": "pr",
+    "topic": "markers",
+    "route": "/markers",
+    "verb": "list",
+    "scope": "sequence",
+    "access": "read",
+    "description": "Read sequence markers. The interval includes the start and excludes the end. For a source marker set scope to source and supply the sourceItemId from the project tree. The default scope is sequence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "fromTicks": {
+          "type": "string",
+          "minLength": 1
+        },
+        "toTicks": {
+          "type": "string",
+          "minLength": 1
+        },
+        "colorIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+        },
+        "guid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "enum": [
+            "sequence",
+            "source"
+          ]
+        },
+        "sourceItemId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "if": {
+        "required": [
+          "scope"
+        ],
+        "properties": {
+          "scope": {
+            "const": "source"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "sourceItemId"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "sourceItemId"
+          ]
+        }
+      }
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.markers.preview-change": {
+    "action": "pr.markers.preview-change",
+    "app": "pr",
+    "topic": "markers",
+    "route": "/markers",
+    "verb": "preview-change",
+    "scope": "sequence",
+    "access": "read",
+    "description": "Use update or remove with a GUID. Clear requires fromTicks and toTicks, optionally colorIndex. Values include name, comments, colorIndex, startTicks, endTicks or durationTicks, markerType, WebLink url and frameTarget. For a source marker set scope to source and supply the sourceItemId from the project tree. The default scope is sequence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "update",
+            "remove",
+            "clear"
+          ]
+        },
+        "guid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "values": {
+          "type": "object"
+        },
+        "fromTicks": {
+          "type": "string",
+          "minLength": 1
+        },
+        "toTicks": {
+          "type": "string",
+          "minLength": 1
+        },
+        "colorIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+        },
+        "scope": {
+          "enum": [
+            "sequence",
+            "source"
+          ]
+        },
+        "sourceItemId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "required": [
+          "scope"
+        ],
+        "properties": {
+          "scope": {
+            "const": "source"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "sourceItemId"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "sourceItemId"
+          ]
+        }
+      }
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.markers.change": {
+    "action": "pr.markers.change",
+    "app": "pr",
+    "topic": "markers",
+    "route": "/markers",
+    "verb": "change",
+    "scope": "sequence",
+    "access": "edit",
+    "description": "Use update or remove with a GUID. Clear requires fromTicks and toTicks, optionally colorIndex. Values include name, comments, colorIndex, startTicks, endTicks or durationTicks, markerType, WebLink url and frameTarget. For a source marker set scope to source and supply the sourceItemId from the project tree. The default scope is sequence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "update",
+            "remove",
+            "clear"
+          ]
+        },
+        "guid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "values": {
+          "type": "object"
+        },
+        "fromTicks": {
+          "type": "string",
+          "minLength": 1
+        },
+        "toTicks": {
+          "type": "string",
+          "minLength": 1
+        },
+        "colorIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+        },
+        "previewRevision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "enum": [
+            "sequence",
+            "source"
+          ]
+        },
+        "sourceItemId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "mode",
+        "previewRevision"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "required": [
+          "scope"
+        ],
+        "properties": {
+          "scope": {
+            "const": "source"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "sourceItemId"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "sourceItemId"
+          ]
+        }
+      }
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.markers.add": {
+    "action": "pr.markers.add",
+    "app": "pr",
+    "topic": "markers",
+    "route": "/markers",
+    "verb": "add",
+    "scope": "sequence",
+    "access": "edit",
+    "description": "Add one uniquely named marker, verify ticks and save. With nodeId, startTicks is source time on one straight instance. Optional values include durationTicks, comments, colorIndex, markerType (Comment/Chapter/Segmentation/WebLink), url and frameTarget. For a source marker set scope to source and supply the sourceItemId from the project tree. The default scope is sequence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "startTicks": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,18})$"
+        },
+        "values": {
+          "type": "object"
+        },
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "enum": [
+            "sequence",
+            "source"
+          ]
+        },
+        "sourceItemId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "name",
+        "startTicks"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "required": [
+          "scope"
+        ],
+        "properties": {
+          "scope": {
+            "const": "source"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "sourceItemId"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "sourceItemId"
+          ]
+        }
+      }
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.frames.preview": {
+    "action": "pr.frames.preview",
+    "app": "pr",
+    "topic": "frames",
+    "route": "/frames",
+    "verb": null,
+    "scope": "sequence",
+    "access": "export",
+    "description": "Export PNGs from frames[] or one exact timeTicks. The preview phase only estimates the output.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "frames": {
+          "type": "array",
+          "minItems": 1
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "outputRoot": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timeTicks": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outputPath": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.history.list": {
+    "action": "pr.history.list",
+    "app": "pr",
+    "topic": "history",
+    "route": "/history",
+    "verb": "list",
+    "scope": "project",
+    "access": "read",
+    "description": "pr.history.list",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.history.list": {
+    "action": "ae.history.list",
+    "app": "ae",
+    "topic": "history",
+    "route": "/history",
+    "verb": "list",
+    "scope": "ae",
+    "access": "read",
+    "description": "Saved .aep checkpoints. Restore produces a verified sibling file and leaves the live project alone.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.history.create": {
+    "action": "ae.history.create",
+    "app": "ae",
+    "topic": "history",
+    "route": "/history",
+    "verb": "create",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Saved .aep checkpoints. Restore produces a verified sibling file and leaves the live project alone.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "ae.history.inspect": {
+    "action": "ae.history.inspect",
+    "app": "ae",
+    "topic": "history",
+    "route": "/history",
+    "verb": "inspect",
+    "scope": "ae",
+    "access": "read",
+    "description": "Saved .aep checkpoints. Restore produces a verified sibling file and leaves the live project alone.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "checkpointId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "checkpointId"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.history.restore": {
+    "action": "ae.history.restore",
+    "app": "ae",
+    "topic": "history",
+    "route": "/history",
+    "verb": "restore",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Saved .aep checkpoints. Restore produces a verified sibling file and leaves the live project alone.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "checkpointId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "checkpointId"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.history.create": {
+    "action": "pr.history.create",
+    "app": "pr",
+    "topic": "history",
+    "route": "/history",
+    "verb": "create",
+    "scope": "project",
+    "access": "edit",
+    "description": "Retain a separate project checkpoint.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.history.inspect": {
+    "action": "pr.history.inspect",
+    "app": "pr",
+    "topic": "history",
+    "route": "/history",
+    "verb": "inspect",
+    "scope": "project",
+    "access": "read",
+    "description": "pr.history.inspect",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "checkpointId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "checkpointId"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.history.restore": {
+    "action": "pr.history.restore",
+    "app": "pr",
+    "topic": "history",
+    "route": "/history",
+    "verb": "restore",
+    "scope": "project",
+    "access": "edit",
+    "description": "Restore only into a separate file.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "checkpointId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "checkpointId"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.export.start": {
+    "action": "pr.export.start",
+    "app": "pr",
+    "topic": "export",
+    "route": "/export",
+    "verb": "start",
+    "scope": "sequence",
+    "access": "export",
+    "description": "One output. Bind the chosen preset with its SHA-256 digest. Does not start the shared queue.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "outputPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "presetPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "range": {
+          "type": "object"
+        },
+        "presetSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "expect": {
+          "type": "object"
+        },
+        "engine": {
+          "enum": [
+            "cep",
+            "uxp"
+          ]
+        }
+      },
+      "required": [
+        "outputPath",
+        "presetPath",
+        "range"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.export.status": {
+    "action": "pr.export.status",
+    "app": "pr",
+    "topic": "export",
+    "route": "/export",
+    "verb": "status",
+    "scope": "sequence",
+    "access": "read",
+    "description": "pr.export.status",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "jobId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "jobId"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "me.export.enqueue": {
+    "action": "me.export.enqueue",
+    "app": "me",
+    "topic": "export",
+    "route": "/media-encoder",
+    "verb": "enqueue",
+    "scope": "sequence",
+    "access": "export",
+    "description": "One output. Bind the chosen preset with its SHA-256 digest. Does not start the shared queue.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "outputPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "presetPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "range": {
+          "type": "object"
+        },
+        "presetSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "expect": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "outputPath",
+        "presetPath",
+        "range"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "me.export.status": {
+    "action": "me.export.status",
+    "app": "me",
+    "topic": "export",
+    "route": "/media-encoder",
+    "verb": "status",
+    "scope": "sequence",
+    "access": "read",
+    "description": "me.export.status",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "jobId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "jobId"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "me.export.transcode": {
+    "action": "me.export.transcode",
+    "app": "me",
+    "topic": "export",
+    "route": "/media-encoder",
+    "verb": "transcode",
+    "scope": "sequence",
+    "access": "export",
+    "description": "Transcode a full local media file with an approved preset. Use an idle, empty dedicated encoder. A jobId passed to me.export.status is the original operationId.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sourcePath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "presetPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "presetSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "outputPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceSha256": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expect": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "sourcePath",
+        "presetPath",
+        "presetSha256",
+        "outputPath"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "me.export.composition": {
+    "action": "me.export.composition",
+    "app": "me",
+    "topic": "export",
+    "route": "/media-encoder",
+    "verb": "composition",
+    "scope": "sequence",
+    "access": "export",
+    "description": "For unattended output set enqueueOnly=false and dedicated=true with AME closed. For an existing verified session set enqueueOnly=true. Bind the current saved AE project with sequenceId AE-COMP-<id> and the Premiere session. Use a qualified build, mode and preset with the matching extension. On AME 27.0.1.6 HEVC (H.265) is unavailable via composition scripting. For software HEVC see The bridge/Workflows/Media/HEVC.md and start from a verified QuickTime ProRes 422 export. Do not start a shared queue. Check the same operation on return or reconcile.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "aeSessionId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{24}$"
+        },
+        "aeRevision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "format": {
+          "enum": [
+            "H.264",
+            "HEVC (H.265)",
+            "QuickTime",
+            "MXF OP1a",
+            "AVI",
+            "Animated GIF",
+            "Waveform Audio",
+            "MP3",
+            "AIFF"
+          ]
+        },
+        "presetPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "presetSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "outputPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expect": {
+          "type": "object"
+        },
+        "enqueueOnly": {
+          "type": "boolean"
+        },
+        "dedicated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "aeSessionId",
+        "aeRevision",
+        "format",
+        "presetPath",
+        "presetSha256",
+        "outputPath",
+        "expect",
+        "enqueueOnly"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "me.queue.status": {
+    "action": "me.queue.status",
+    "app": "me",
+    "topic": "queue",
+    "route": "/media-encoder",
+    "verb": "encoder-status",
+    "scope": "none",
+    "access": "read",
+    "description": "Read the running encoder over BridgeTalk. A stopped batch does not prove the queue is empty.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "me.queue.capabilities": {
+    "action": "me.queue.capabilities",
+    "app": "me",
+    "topic": "queue",
+    "route": "/media-encoder",
+    "verb": "capabilities",
+    "scope": "none",
+    "access": "read",
+    "description": "me.queue.capabilities",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "me.queue.presets": {
+    "action": "me.queue.presets",
+    "app": "me",
+    "topic": "queue",
+    "route": "/media-encoder",
+    "verb": "presets",
+    "scope": "none",
+    "access": "read",
+    "description": "me.queue.presets",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "me.transfer.plan": {
+    "action": "me.transfer.plan",
+    "app": "me",
+    "topic": "transfer",
+    "route": "/media-encoder",
+    "verb": "plan-transfer",
+    "scope": "none",
+    "access": "read",
+    "description": "me.transfer.plan",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "clips": {
+          "type": "array",
+          "minItems": 1
+        },
+        "nodeIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "singleCompRequired": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "clips",
+        "nodeIds"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.project.status": {
+    "action": "ae.project.status",
+    "app": "ae",
+    "topic": "project",
+    "route": "/state",
+    "verb": null,
+    "scope": "none",
+    "access": "read",
+    "description": "ae.project.status",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.property.inspectTree": {
+    "action": "ae.property.inspectTree",
+    "app": "ae",
+    "topic": "property",
+    "route": "/property",
+    "verb": "inspectTree",
+    "scope": "ae",
+    "access": "read",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "array",
+          "minItems": 1
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.property.readProperty": {
+    "action": "ae.property.readProperty",
+    "app": "ae",
+    "topic": "property",
+    "route": "/property",
+    "verb": "readProperty",
+    "scope": "ae",
+    "access": "read",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "array",
+          "minItems": 1
+        },
+        "at": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.property.readKeys": {
+    "action": "ae.property.readKeys",
+    "app": "ae",
+    "topic": "property",
+    "route": "/property",
+    "verb": "readKeys",
+    "scope": "ae",
+    "access": "read",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "array",
+          "minItems": 1
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.property.setProperty": {
+    "action": "ae.property.setProperty",
+    "app": "ae",
+    "topic": "property",
+    "route": "/property",
+    "verb": "setProperty",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "array",
+          "minItems": 1
+        },
+        "value": {},
+        "expectedValue": {},
+        "expected": {},
+        "at": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "path",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.property.editKeys": {
+    "action": "ae.property.editKeys",
+    "app": "ae",
+    "topic": "property",
+    "route": "/property",
+    "verb": "editKeys",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "array",
+          "minItems": 1
+        },
+        "mode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "range": {
+          "type": "array",
+          "minItems": 1
+        },
+        "keys": {
+          "type": "array",
+          "minItems": 1
+        }
+      },
+      "required": [
+        "path",
+        "mode",
+        "range"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.project.importProject": {
+    "action": "ae.project.importProject",
+    "app": "ae",
+    "topic": "project",
+    "route": "/project",
+    "verb": "importProject",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sourcePath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "compName": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "sourcePath"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.project.createFolder": {
+    "action": "ae.project.createFolder",
+    "app": "ae",
+    "topic": "project",
+    "route": "/project",
+    "verb": "createFolder",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "folderId": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.project.updateItem": {
+    "action": "ae.project.updateItem",
+    "app": "ae",
+    "topic": "project",
+    "route": "/project",
+    "verb": "updateItem",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "itemId": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "folderId": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "itemId"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.composition.updateComposition": {
+    "action": "ae.composition.updateComposition",
+    "app": "ae",
+    "topic": "composition",
+    "route": "/composition",
+    "verb": "updateComposition",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "values": {
+          "type": "object"
+        },
+        "settings": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "values"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.composition.duplicateComposition": {
+    "action": "ae.composition.duplicateComposition",
+    "app": "ae",
+    "topic": "composition",
+    "route": "/composition",
+    "verb": "duplicateComposition",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "deep": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.layer.addItemLayer": {
+    "action": "ae.layer.addItemLayer",
+    "app": "ae",
+    "topic": "layer",
+    "route": "/layer",
+    "verb": "addItemLayer",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "itemId": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "itemId"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.layer.duplicateLayer": {
+    "action": "ae.layer.duplicateLayer",
+    "app": "ae",
+    "topic": "layer",
+    "route": "/layer",
+    "verb": "duplicateLayer",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.layer.updateLayer": {
+    "action": "ae.layer.updateLayer",
+    "app": "ae",
+    "topic": "layer",
+    "route": "/layer",
+    "verb": "updateLayer",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "values": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "values"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.layer.sequenceLayers": {
+    "action": "ae.layer.sequenceLayers",
+    "app": "ae",
+    "topic": "layer",
+    "route": "/layer",
+    "verb": "sequenceLayers",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "layerIds": {
+          "type": "array",
+          "minItems": 1
+        },
+        "start": {
+          "type": "number"
+        },
+        "overlap": {
+          "type": "number"
+        },
+        "settings": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "layerIds",
+        "start"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.layer.precompose": {
+    "action": "ae.layer.precompose",
+    "app": "ae",
+    "topic": "layer",
+    "route": "/layer",
+    "verb": "precompose",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "layerIds": {
+          "type": "array",
+          "minItems": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "moveAllAttributes": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "layerIds",
+        "name",
+        "moveAllAttributes"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.text.updateText": {
+    "action": "ae.text.updateText",
+    "app": "ae",
+    "topic": "text",
+    "route": "/text",
+    "verb": "updateText",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "values": {
+          "type": "object"
+        },
+        "characterRange": {
+          "type": "array",
+          "minItems": 1
+        },
+        "at": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "values"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.mask.addMask": {
+    "action": "ae.mask.addMask",
+    "app": "ae",
+    "topic": "mask",
+    "route": "/mask",
+    "verb": "addMask",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "geometry": {
+          "type": "object"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inverted": {
+          "type": "boolean"
+        },
+        "feather": {
+          "type": "array",
+          "minItems": 1
+        },
+        "opacity": {
+          "type": "number"
+        },
+        "expansion": {
+          "type": "number"
+        },
+        "color": {
+          "type": "array",
+          "minItems": 1
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "rotoBezier": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "geometry"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.mask.masks": {
+    "action": "ae.mask.masks",
+    "app": "ae",
+    "topic": "mask",
+    "route": "/mask",
+    "verb": "masks",
+    "scope": "ae",
+    "access": "read",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "at": {
+          "type": "number"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.mask.editMask": {
+    "action": "ae.mask.editMask",
+    "app": "ae",
+    "topic": "mask",
+    "route": "/mask",
+    "verb": "editMask",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "expectedName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "values": {
+          "type": "object"
+        },
+        "toIndex": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "index",
+        "expectedName",
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.text.fonts": {
+    "action": "ae.text.fonts",
+    "app": "ae",
+    "topic": "text",
+    "route": "/text",
+    "verb": "fonts",
+    "scope": "ae",
+    "access": "read",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.text.inspectText": {
+    "action": "ae.text.inspectText",
+    "app": "ae",
+    "topic": "text",
+    "route": "/text",
+    "verb": "inspectText",
+    "scope": "ae",
+    "access": "read",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "characterRange": {
+          "type": "array",
+          "minItems": 1
+        },
+        "at": {
+          "type": "number"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.text.addTextAnimator": {
+    "action": "ae.text.addTextAnimator",
+    "app": "ae",
+    "topic": "text",
+    "route": "/text",
+    "verb": "addTextAnimator",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "values": {
+          "type": "object"
+        },
+        "selector": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "name",
+        "values",
+        "selector"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.layer.setLayerLock": {
+    "action": "ae.layer.setLayerLock",
+    "app": "ae",
+    "topic": "layer",
+    "route": "/layer",
+    "verb": "setLayerLock",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "expectedLocked": {
+          "type": "boolean"
+        },
+        "locked": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "expectedLocked",
+        "locked"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.layer.removeLayer": {
+    "action": "ae.layer.removeLayer",
+    "app": "ae",
+    "topic": "layer",
+    "route": "/layer",
+    "verb": "removeLayer",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "expectedName": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "index",
+        "expectedName"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.layer.timeRemap": {
+    "action": "ae.layer.timeRemap",
+    "app": "ae",
+    "topic": "layer",
+    "route": "/layer",
+    "verb": "timeRemap",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "keys": {
+          "type": "array",
+          "minItems": 1
+        },
+        "discardKeys": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "enabled"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.layer.editEffect": {
+    "action": "ae.layer.editEffect",
+    "app": "ae",
+    "topic": "layer",
+    "route": "/layer",
+    "verb": "editEffect",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "expectedName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "matchName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "values": {
+          "type": "object"
+        },
+        "toIndex": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "index",
+        "expectedName",
+        "matchName",
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.layer.applyPreset": {
+    "action": "ae.layer.applyPreset",
+    "app": "ae",
+    "topic": "layer",
+    "route": "/layer",
+    "verb": "applyPreset",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "at": {
+          "type": "number"
+        },
+        "presetPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "presetSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "settings": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "at",
+        "presetPath",
+        "presetSha256"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.layer.markers": {
+    "action": "ae.layer.markers",
+    "app": "ae",
+    "topic": "layer",
+    "route": "/layer",
+    "verb": "markers",
+    "scope": "ae",
+    "access": "read",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.layer.editMarker": {
+    "action": "ae.layer.editMarker",
+    "app": "ae",
+    "topic": "layer",
+    "route": "/layer",
+    "verb": "editMarker",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "at": {
+          "type": "number"
+        },
+        "mode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expectedComment": {
+          "type": "string"
+        },
+        "values": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "at",
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.composition.markers": {
+    "action": "ae.composition.markers",
+    "app": "ae",
+    "topic": "composition",
+    "route": "/composition",
+    "verb": "markers",
+    "scope": "ae",
+    "access": "read",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.composition.editMarker": {
+    "action": "ae.composition.editMarker",
+    "app": "ae",
+    "topic": "composition",
+    "route": "/composition",
+    "verb": "editMarker",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "at": {
+          "type": "number"
+        },
+        "mode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expectedComment": {
+          "type": "string"
+        },
+        "values": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "at",
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.composition.renderTemplates": {
+    "action": "ae.composition.renderTemplates",
+    "app": "ae",
+    "topic": "composition",
+    "route": "/composition",
+    "verb": "renderTemplates",
+    "scope": "ae",
+    "access": "read",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "queueIndex": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.composition.createRenderTarget": {
+    "action": "ae.composition.createRenderTarget",
+    "app": "ae",
+    "topic": "composition",
+    "route": "/composition",
+    "verb": "createRenderTarget",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.composition.mogrtInfo": {
+    "action": "ae.composition.mogrtInfo",
+    "app": "ae",
+    "topic": "composition",
+    "route": "/composition",
+    "verb": "mogrtInfo",
+    "scope": "ae",
+    "access": "read",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.composition.nameTemplate": {
+    "action": "ae.composition.nameTemplate",
+    "app": "ae",
+    "topic": "composition",
+    "route": "/composition",
+    "verb": "nameTemplate",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.composition.addTemplateControl": {
+    "action": "ae.composition.addTemplateControl",
+    "app": "ae",
+    "topic": "composition",
+    "route": "/composition",
+    "verb": "addTemplateControl",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "array",
+          "minItems": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "path",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.composition.exportTemplate": {
+    "action": "ae.composition.exportTemplate",
+    "app": "ae",
+    "topic": "composition",
+    "route": "/composition",
+    "verb": "exportTemplate",
+    "scope": "ae",
+    "access": "export",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "outputPath": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "outputPath"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "ae.property.inspectExpression": {
+    "action": "ae.property.inspectExpression",
+    "app": "ae",
+    "topic": "property",
+    "route": "/property",
+    "verb": "inspectExpression",
+    "scope": "ae",
+    "access": "read",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "array",
+          "minItems": 1
+        },
+        "at": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.property.separateDimensions": {
+    "action": "ae.property.separateDimensions",
+    "app": "ae",
+    "topic": "property",
+    "route": "/property",
+    "verb": "separateDimensions",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "array",
+          "minItems": 1
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "path",
+        "enabled"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.property.expressionTemplate": {
+    "action": "ae.property.expressionTemplate",
+    "app": "ae",
+    "topic": "property",
+    "route": "/property",
+    "verb": "expressionTemplate",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "array",
+          "minItems": 1
+        },
+        "mode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expectedExpression": {
+          "type": "string"
+        },
+        "frequency": {
+          "type": "number"
+        },
+        "amplitude": {
+          "type": "number"
+        },
+        "frameRate": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "path",
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.shape.addShape": {
+    "action": "ae.shape.addShape",
+    "app": "ae",
+    "topic": "shape",
+    "route": "/shape",
+    "verb": "addShape",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Native AE command. Exact property paths use matchName and occurrence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "geometry": {
+          "type": "object"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fill": {
+          "type": "array",
+          "minItems": 1
+        },
+        "stroke": {
+          "type": "array",
+          "minItems": 1
+        },
+        "strokeWidth": {
+          "type": "number"
+        },
+        "operators": {
+          "type": "array",
+          "minItems": 1
+        }
+      },
+      "required": [
+        "geometry"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.project.open": {
+    "action": "ae.project.open",
+    "app": "ae",
+    "topic": "project",
+    "route": "/project",
+    "verb": "open",
+    "scope": "ae",
+    "access": "edit",
+    "description": "ae.project.open",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.project.create": {
+    "action": "ae.project.create",
+    "app": "ae",
+    "topic": "project",
+    "route": "/project",
+    "verb": "create",
+    "scope": "ae",
+    "access": "edit",
+    "description": "ae.project.create",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "ae.project.save": {
+    "action": "ae.project.save",
+    "app": "ae",
+    "topic": "project",
+    "route": "/project",
+    "verb": "save",
+    "scope": "ae",
+    "access": "edit",
+    "description": "ae.project.save",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "ae.project.close": {
+    "action": "ae.project.close",
+    "app": "ae",
+    "topic": "project",
+    "route": "/project",
+    "verb": "close",
+    "scope": "ae",
+    "access": "edit",
+    "description": "ae.project.close",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "ae.project.items": {
+    "action": "ae.project.items",
+    "app": "ae",
+    "topic": "project",
+    "route": "/project",
+    "verb": "items",
+    "scope": "ae",
+    "access": "read",
+    "description": "ae.project.items",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.project.importMedia": {
+    "action": "ae.project.importMedia",
+    "app": "ae",
+    "topic": "project",
+    "route": "/project",
+    "verb": "importMedia",
+    "scope": "ae",
+    "access": "edit",
+    "description": "ae.project.importMedia",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "folderId": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.composition.composition": {
+    "action": "ae.composition.composition",
+    "app": "ae",
+    "topic": "composition",
+    "route": "/composition",
+    "verb": "composition",
+    "scope": "ae",
+    "access": "read",
+    "description": "ae.composition.composition",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.composition.compositions": {
+    "action": "ae.composition.compositions",
+    "app": "ae",
+    "topic": "composition",
+    "route": "/composition",
+    "verb": "compositions",
+    "scope": "ae",
+    "access": "read",
+    "description": "ae.composition.compositions",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.layer.layer": {
+    "action": "ae.layer.layer",
+    "app": "ae",
+    "topic": "layer",
+    "route": "/layer",
+    "verb": "layer",
+    "scope": "ae",
+    "access": "read",
+    "description": "ae.layer.layer",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.layer.effects": {
+    "action": "ae.layer.effects",
+    "app": "ae",
+    "topic": "layer",
+    "route": "/layer",
+    "verb": "effects",
+    "scope": "ae",
+    "access": "read",
+    "description": "ae.layer.effects",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.layer.effectCatalog": {
+    "action": "ae.layer.effectCatalog",
+    "app": "ae",
+    "topic": "layer",
+    "route": "/layer",
+    "verb": "effectCatalog",
+    "scope": "ae",
+    "access": "read",
+    "description": "ae.layer.effectCatalog",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "local.camera.solve": {
+    "action": "local.camera.solve",
+    "app": "local",
+    "topic": "camera",
+    "route": "camera-solve",
+    "verb": null,
+    "scope": "local",
+    "access": "export",
+    "description": "Fit an isolated shot with independent holdouts. Choose groundHint [x,y] in pixels on the first frame or a positive surfaceIndex. Optional overlays use 6–12 increasing overlayTimes in seconds starting at 0. In sources list all clean PNGs then all matching point-overlay PNGs in the same order. A planar or ambiguous solution supplies no depth. Output is local JSON.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sourcePath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outputPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "surfacesPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "first": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "frameCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "focalPx": {
+          "type": "number"
+        },
+        "maxDrift": {
+          "type": "number"
+        },
+        "k1": {
+          "type": "number"
+        },
+        "shutterAngle": {
+          "type": "number"
+        },
+        "groundHint": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "surfaceIndex": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 12,
+          "maxItems": 24,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "[.][pP][nN][gG]$"
+          }
+        },
+        "overlayTimes": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 12,
+          "uniqueItems": true,
+          "items": [
+            {
+              "const": 0
+            }
+          ],
+          "additionalItems": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      },
+      "required": [
+        "sourcePath",
+        "outputPath"
+      ],
+      "additionalProperties": false,
+      "not": {
+        "required": [
+          "groundHint",
+          "surfaceIndex"
+        ]
+      },
+      "anyOf": [
+        {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "sources"
+                ]
+              },
+              {
+                "required": [
+                  "overlayTimes"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "sources",
+            "overlayTimes"
+          ],
+          "properties": {
+            "sources": {
+              "type": "array",
+              "minItems": 12,
+              "maxItems": 12
+            },
+            "overlayTimes": {
+              "type": "array",
+              "minItems": 6,
+              "maxItems": 6
+            }
+          }
+        },
+        {
+          "required": [
+            "sources",
+            "overlayTimes"
+          ],
+          "properties": {
+            "sources": {
+              "type": "array",
+              "minItems": 14,
+              "maxItems": 14
+            },
+            "overlayTimes": {
+              "type": "array",
+              "minItems": 7,
+              "maxItems": 7
+            }
+          }
+        },
+        {
+          "required": [
+            "sources",
+            "overlayTimes"
+          ],
+          "properties": {
+            "sources": {
+              "type": "array",
+              "minItems": 16,
+              "maxItems": 16
+            },
+            "overlayTimes": {
+              "type": "array",
+              "minItems": 8,
+              "maxItems": 8
+            }
+          }
+        },
+        {
+          "required": [
+            "sources",
+            "overlayTimes"
+          ],
+          "properties": {
+            "sources": {
+              "type": "array",
+              "minItems": 18,
+              "maxItems": 18
+            },
+            "overlayTimes": {
+              "type": "array",
+              "minItems": 9,
+              "maxItems": 9
+            }
+          }
+        },
+        {
+          "required": [
+            "sources",
+            "overlayTimes"
+          ],
+          "properties": {
+            "sources": {
+              "type": "array",
+              "minItems": 20,
+              "maxItems": 20
+            },
+            "overlayTimes": {
+              "type": "array",
+              "minItems": 10,
+              "maxItems": 10
+            }
+          }
+        },
+        {
+          "required": [
+            "sources",
+            "overlayTimes"
+          ],
+          "properties": {
+            "sources": {
+              "type": "array",
+              "minItems": 22,
+              "maxItems": 22
+            },
+            "overlayTimes": {
+              "type": "array",
+              "minItems": 11,
+              "maxItems": 11
+            }
+          }
+        },
+        {
+          "required": [
+            "sources",
+            "overlayTimes"
+          ],
+          "properties": {
+            "sources": {
+              "type": "array",
+              "minItems": 24,
+              "maxItems": 24
+            },
+            "overlayTimes": {
+              "type": "array",
+              "minItems": 12,
+              "maxItems": 12
+            }
+          }
+        }
+      ]
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "local.motion.stabilize": {
+    "action": "local.motion.stabilize",
+    "app": "local",
+    "topic": "motion",
+    "route": "stabilize-2d",
+    "verb": null,
+    "scope": "local",
+    "access": "export",
+    "description": "Preview editable 2D background stabilization. Rejects weak coverage, excessive crop and deformation.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sourcePath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outputPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "first": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "frameCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxDrift": {
+          "type": "number"
+        },
+        "maxCrop": {
+          "type": "number"
+        },
+        "smoothingSeconds": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "sourcePath",
+        "outputPath"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "ae.layer.stabilizeLayer": {
+    "action": "ae.layer.stabilizeLayer",
+    "app": "ae",
+    "topic": "layer",
+    "route": "/layer",
+    "verb": "stabilizeLayer",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Add Warp Stabilizer once on saved matching footage. Success means effect added only. Keep openViewer false in quiet work. Measure motion separately after reopening.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "openViewer": {
+          "type": "boolean"
+        },
+        "settings": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "result": {
+              "enum": [
+                1,
+                2
+              ]
+            },
+            "smoothness": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "method": {
+              "enum": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "framing": {
+              "enum": [
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.layer.stabilizationStatus": {
+    "action": "ae.layer.stabilizationStatus",
+    "app": "ae",
+    "topic": "layer",
+    "route": "/layer",
+    "verb": "stabilizationStatus",
+    "scope": "ae",
+    "access": "read",
+    "description": "Inspect native controls. verifySource binds evidence to media, timing and settings. A mismatch invalidates previous results. Measure image motion independently.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "verifySource": {
+          "type": "boolean"
+        },
+        "expectedFingerprint": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "settings": {
+          "type": "object"
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 12,
+          "maxItems": 60,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.layer.applyMotionSolution": {
+    "action": "ae.layer.applyMotionSolution",
+    "app": "ae",
+    "topic": "layer",
+    "route": "/layer",
+    "verb": "applyMotionSolution",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Import verified camera channels or add a stabilization parent after reviewing the analysis. Supply layerId only for stabilization.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sourcePath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "solutionPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "solutionSha256": {
+          "type": "string",
+          "minLength": 1
+        },
+        "settings": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "sourcePath",
+        "solutionPath",
+        "solutionSha256"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.layer.cameraSamples": {
+    "action": "ae.layer.cameraSamples",
+    "app": "ae",
+    "topic": "layer",
+    "route": "/layer",
+    "verb": "cameraSamples",
+    "scope": "ae",
+    "access": "read",
+    "description": "Read back a one-node camera at up to 500 times in composition seconds.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "times": {
+          "type": "array",
+          "minItems": 1
+        }
+      },
+      "required": [
+        "times"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "local.media.inspect-mix": {
+    "action": "local.media.inspect-mix",
+    "app": "local",
+    "topic": "media",
+    "route": "inspect-mix",
+    "verb": null,
+    "scope": "local",
+    "access": "read",
+    "description": "Decode one local audio stream. Use the absolute streamIndex when there is more than one. expect accepts channels, sampleRate, targetLufs, toleranceLu (default 0.5), maxTruePeakDbtp. Check matches separately.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sourcePath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "streamIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "expect": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "sourcePath"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "local.media.timing": {
+    "action": "local.media.timing",
+    "app": "local",
+    "topic": "media",
+    "route": "source-time",
+    "verb": null,
+    "scope": "local",
+    "access": "read",
+    "description": "Inspect presentation timestamps across the recording and around requested source seconds. map uses decimal string inTicks, outTicks, startTicks and optional zeroTicks, speed ratio, reversed, interpretedRate.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sourcePath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "times": {
+          "type": "array",
+          "minItems": 1
+        },
+        "map": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "sourcePath"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "local.media.verify-sync": {
+    "action": "local.media.verify-sync",
+    "app": "local",
+    "topic": "media",
+    "route": "verify-sync",
+    "verb": null,
+    "scope": "local",
+    "access": "read",
+    "description": "Compare linked audio offsets before and after a change. Groups use id, sampleRate, fps as a fraction, and decimal tick strings for audioBefore, videoBefore, audioAfter, videoAfter.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "groups": {
+          "type": "array",
+          "minItems": 1
+        }
+      },
+      "required": [
+        "groups"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "local.media.pack-frames": {
+    "action": "local.media.pack-frames",
+    "app": "local",
+    "topic": "media",
+    "route": "pack-frames",
+    "verb": null,
+    "scope": "project",
+    "access": "export",
+    "description": "Package a completed SK AE TIFF or PNG sequence as a silent ProRes MOV. Use target.projectPath for the .aep, its exact compId and the original render operation ID. Alpha is preserved. No Adobe window is required.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "renderOperationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "compId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "outputPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "renderOperationId",
+        "compId",
+        "outputPath"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "local.media.probe": {
+    "action": "local.media.probe",
+    "app": "local",
+    "topic": "media",
+    "route": "probe",
+    "verb": null,
+    "scope": "local",
+    "access": "read",
+    "description": "Inspect local streams and durations with FFprobe.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sourcePath": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "sourcePath"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "local.analysis.tiles": {
+    "action": "local.analysis.tiles",
+    "app": "local",
+    "topic": "analysis",
+    "route": "tiles",
+    "verb": null,
+    "scope": "local",
+    "access": "export",
+    "description": "Resume 4 by 4 contact sheets with source timestamps.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sourcePath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outputRoot": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start": {
+          "type": "number"
+        },
+        "end": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "sourcePath",
+        "outputRoot"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.geometry.trim": {
+    "action": "pr.geometry.trim",
+    "app": "pr",
+    "topic": "geometry",
+    "route": "/geometry",
+    "verb": null,
+    "scope": "sequence",
+    "access": "edit",
+    "description": "pr.geometry.trim",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "operations": {
+          "type": "array",
+          "minItems": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "operations",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.control.apply": {
+    "action": "pr.control.apply",
+    "app": "pr",
+    "topic": "control",
+    "route": "/control",
+    "verb": "apply",
+    "scope": "sequence",
+    "access": "edit",
+    "description": "pr.control.apply",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "operations": {
+          "type": "array",
+          "minItems": 1
+        }
+      },
+      "required": [
+        "operations"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.control.properties": {
+    "action": "pr.control.properties",
+    "app": "pr",
+    "topic": "control",
+    "route": "/control",
+    "verb": "properties",
+    "scope": "sequence",
+    "access": "read",
+    "description": "pr.control.properties",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "nodeIds"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.linked.inspect": {
+    "action": "pr.linked.inspect",
+    "app": "pr",
+    "topic": "linked",
+    "route": "/timeline-items",
+    "verb": "resolve-linked-clips",
+    "scope": "sequence",
+    "access": "read",
+    "description": "pr.linked.inspect",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "nodeId"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.linked.preview": {
+    "action": "pr.linked.preview",
+    "app": "pr",
+    "topic": "linked",
+    "route": "/timeline-items",
+    "verb": "preview-linked-razor",
+    "scope": "sequence",
+    "access": "read",
+    "description": "pr.linked.preview",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ticks": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "nodeId",
+        "ticks"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.linked.cut": {
+    "action": "pr.linked.cut",
+    "app": "pr",
+    "topic": "linked",
+    "route": "/timeline-items",
+    "verb": "linked-razor",
+    "scope": "sequence",
+    "access": "edit",
+    "description": "pr.linked.cut",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ticks": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previewRevision": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "nodeId",
+        "ticks",
+        "previewRevision"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "ae.composition.addComposition": {
+    "action": "ae.composition.addComposition",
+    "app": "ae",
+    "topic": "composition",
+    "route": "/composition",
+    "verb": "addComposition",
+    "scope": "ae",
+    "access": "edit",
+    "description": "ae.composition.addComposition",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "composition": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "composition"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.layer.addLayers": {
+    "action": "ae.layer.addLayers",
+    "app": "ae",
+    "topic": "layer",
+    "route": "/layer",
+    "verb": "addLayers",
+    "scope": "ae",
+    "access": "edit",
+    "description": "ae.layer.addLayers",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "layers": {
+          "type": "array",
+          "minItems": 1
+        }
+      },
+      "required": [
+        "layers"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.layer.setTransform": {
+    "action": "ae.layer.setTransform",
+    "app": "ae",
+    "topic": "layer",
+    "route": "/layer",
+    "verb": "setTransform",
+    "scope": "ae",
+    "access": "edit",
+    "description": "ae.layer.setTransform",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "values": {
+          "type": "object"
+        },
+        "keyframes": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "values"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.layer.setThreeD": {
+    "action": "ae.layer.setThreeD",
+    "app": "ae",
+    "topic": "layer",
+    "route": "/layer",
+    "verb": "setThreeD",
+    "scope": "ae",
+    "access": "edit",
+    "description": "ae.layer.setThreeD",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "threeD": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "threeD"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.layer.addEffect": {
+    "action": "ae.layer.addEffect",
+    "app": "ae",
+    "topic": "layer",
+    "route": "/layer",
+    "verb": "addEffect",
+    "scope": "ae",
+    "access": "edit",
+    "description": "ae.layer.addEffect",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "matchName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "matchName"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.preview.frame": {
+    "action": "ae.preview.frame",
+    "app": "ae",
+    "topic": "preview",
+    "route": "/preview",
+    "verb": "preview",
+    "scope": "ae",
+    "access": "export",
+    "description": "ae.preview.frame",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "at": {
+          "type": "number"
+        },
+        "outputPath": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "at",
+        "outputPath"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "ae.render.start": {
+    "action": "ae.render.start",
+    "app": "ae",
+    "topic": "render",
+    "route": "/render?wait=false",
+    "verb": "render",
+    "scope": "ae",
+    "access": "export",
+    "description": "Render an independent saved composition snapshot. Frame range is inclusive. PNG sequence outputPath is a new directory.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "outputPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outputModule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "renderSettings": {
+          "type": "string",
+          "minLength": 1
+        },
+        "queueIndex": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "startFrame": {
+          "type": "integer"
+        },
+        "endFrame": {
+          "type": "integer"
+        },
+        "imageSequence": {
+          "type": "boolean"
+        },
+        "expect": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "outputPath",
+        "outputModule"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "ae.render.status": {
+    "action": "ae.render.status",
+    "app": "ae",
+    "topic": "render",
+    "route": "/render-control",
+    "verb": "status",
+    "scope": "ae",
+    "access": "read",
+    "description": "ae.render.status",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "jobId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "jobId"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.render.cancel": {
+    "action": "ae.render.cancel",
+    "app": "ae",
+    "topic": "render",
+    "route": "/render-control",
+    "verb": "cancel",
+    "scope": "ae",
+    "access": "export",
+    "description": "ae.render.cancel",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "jobId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "jobId"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.host.launch": {
+    "action": "pr.host.launch",
+    "app": "pr",
+    "topic": "host",
+    "route": "launch",
+    "verb": null,
+    "scope": "launch",
+    "access": "edit",
+    "description": "Explicit launch or attach. Set strict to reuse an already minimized editor without opening any window.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "strict": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.host.launch": {
+    "action": "ae.host.launch",
+    "app": "ae",
+    "topic": "host",
+    "route": "launch",
+    "verb": null,
+    "scope": "launch",
+    "access": "edit",
+    "description": "Explicit launch or attach. Set strict to reuse an already minimized editor without opening any window.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "strict": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "me.host.launch": {
+    "action": "me.host.launch",
+    "app": "me",
+    "topic": "host",
+    "route": "launch",
+    "verb": null,
+    "scope": "launch",
+    "access": "edit",
+    "description": "Explicit launch or attach. Set strict to reuse an already minimized editor without opening any window.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "strict": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.project.footageInfo": {
+    "action": "ae.project.footageInfo",
+    "app": "ae",
+    "topic": "project",
+    "route": "/project",
+    "verb": "footageInfo",
+    "scope": "ae",
+    "access": "read",
+    "description": "Inspect the stable item ID, offline state, source, proxy, use sites and interpretation.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "itemId": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "itemId"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.project.previewRemoveFootage": {
+    "action": "ae.project.previewRemoveFootage",
+    "app": "ae",
+    "topic": "project",
+    "route": "/project",
+    "verb": "previewRemoveFootage",
+    "scope": "ae",
+    "access": "read",
+    "description": "Inspect the exact footage items and their uses before removal.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "itemIds": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "itemIds"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.project.removeFootage": {
+    "action": "ae.project.removeFootage",
+    "app": "ae",
+    "topic": "project",
+    "route": "/project",
+    "verb": "removeFootage",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Remove only reviewed unused footage references at the expected revision. Source files remain on disk.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "itemIds": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "itemIds"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.layer.setParent": {
+    "action": "ae.layer.setParent",
+    "app": "ae",
+    "topic": "layer",
+    "route": "/layer",
+    "verb": "setParent",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Set a parent in the same composition. Pass null to detach.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "parentLayerId": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "preserveWorldTransform": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "parentLayerId"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.layer.setTrackMatte": {
+    "action": "ae.layer.setTrackMatte",
+    "app": "ae",
+    "topic": "layer",
+    "route": "/layer",
+    "verb": "setTrackMatte",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Set a matte layer and type together. Use null to detach.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "matteLayerId": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "matteType": {
+          "enum": [
+            "alpha",
+            "alphaInverted",
+            "luma",
+            "lumaInverted"
+          ]
+        }
+      },
+      "required": [
+        "matteLayerId"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "matteLayerId": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "matteType"
+        ]
+      }
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.layer.setEffectControl": {
+    "action": "ae.layer.setEffectControl",
+    "app": "ae",
+    "topic": "layer",
+    "route": "/layer",
+    "verb": "setEffectControl",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Use the verified instance and parameter match names. Supply a numeric value or time-ordered keys.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "effectIndex": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "parameterIndex": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "effectMatchName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "effectName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parameterMatchName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "keyframes": {
+          "type": "boolean"
+        },
+        "value": {}
+      },
+      "required": [
+        "effectIndex",
+        "parameterIndex",
+        "effectMatchName",
+        "effectName",
+        "parameterMatchName",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.layer.trackCamera": {
+    "action": "ae.layer.trackCamera",
+    "app": "ae",
+    "topic": "layer",
+    "route": "/layer",
+    "verb": "trackCamera",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Start tracking on the selected footage layer. The host may open the viewer. Check cameraTrackStatus before retrying.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "timeoutSeconds": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 240
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.layer.cameraTrackStatus": {
+    "action": "ae.layer.cameraTrackStatus",
+    "app": "ae",
+    "topic": "layer",
+    "route": "/layer",
+    "verb": "cameraTrackStatus",
+    "scope": "ae",
+    "access": "read",
+    "description": "Read the current tracker result without starting another analysis.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.layer.trackerOverlay": {
+    "action": "ae.layer.trackerOverlay",
+    "app": "ae",
+    "topic": "layer",
+    "route": "/layer",
+    "verb": "trackerOverlay",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Toggle Render Track Points on a solved tracker in an isolated single-layer composition. Check its current revision and restore the original setting afterwards.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "settings": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "enabled"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "settings"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.project.manageFootage": {
+    "action": "ae.project.manageFootage",
+    "app": "ae",
+    "topic": "project",
+    "route": "/project",
+    "verb": "manageFootage",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Relink or replace an existing source, set or clear its proxy, toggle proxy use or change interpretation. Preview affected uses first. Files require a SHA-256 digest.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "itemId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "mode": {
+          "enum": [
+            "relink",
+            "replace",
+            "attachProxy",
+            "clearProxy",
+            "toggleProxy",
+            "interpret"
+          ]
+        },
+        "sourcePath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expectedSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "settings": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "itemId",
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.project.importSequence": {
+    "action": "ae.project.importSequence",
+    "app": "ae",
+    "topic": "project",
+    "route": "/project",
+    "verb": "importSequence",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Import one complete ordered contiguous numbered image sequence. Every source must be explicit. No folder glob.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sources": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "folderId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "frameRate": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 99
+        }
+      },
+      "required": [
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.layer.splitLayer": {
+    "action": "ae.layer.splitLayer",
+    "app": "ae",
+    "topic": "layer",
+    "route": "/layer",
+    "verb": "splitLayer",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Duplicate and trim a layer at a frame boundary after dependency checks. Reports both layer IDs.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "at": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10800
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "at"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.layer.layerAction": {
+    "action": "ae.layer.layerAction",
+    "app": "ae",
+    "topic": "layer",
+    "route": "/layer",
+    "verb": "layerAction",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Perform a guarded fit, anchor, reverse or native conversion on exactly one layer. Conversion commands require an active English-language viewer.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "centerAnchor",
+            "fit",
+            "fitWidth",
+            "fitHeight",
+            "reverseLayer",
+            "reverseKeys",
+            "textToShapes",
+            "textToMasks",
+            "vectorToShapes",
+            "audioToKeys"
+          ]
+        },
+        "settings": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.layer.cameraRig": {
+    "action": "ae.layer.cameraRig",
+    "app": "ae",
+    "topic": "layer",
+    "route": "/layer",
+    "verb": "cameraRig",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Create a 3D ground reference from measured world points and attach an eligible layer to the approved camera rig.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "settings": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "settings"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.composition.probeRenderTemplates": {
+    "action": "ae.composition.probeRenderTemplates",
+    "app": "ae",
+    "topic": "composition",
+    "route": "/composition",
+    "verb": "probeRenderTemplates",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Search templates in a disposable project using one disabled queue item, removed in finally. No renders.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1
+        },
+        "settings": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "settings"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.composition.addMediaControl": {
+    "action": "ae.composition.addMediaControl",
+    "app": "ae",
+    "topic": "composition",
+    "route": "/composition",
+    "verb": "addMediaControl",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Expose an eligible media layer in Essential Graphics and verify its identity.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.composition.addGradient": {
+    "action": "ae.composition.addGradient",
+    "app": "ae",
+    "topic": "composition",
+    "route": "/composition",
+    "verb": "addGradient",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Create an editable linear or radial gradient using first-frame pixel coordinates and ordered color stops.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "settings": {
+          "type": "object",
+          "required": [
+            "type",
+            "start",
+            "end",
+            "stops"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "linear",
+                "radial"
+              ]
+            },
+            "start": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              }
+            },
+            "end": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              }
+            },
+            "stops": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "required": [
+                  "at",
+                  "color"
+                ],
+                "properties": {
+                  "at": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "color": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "settings"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.shape.buildShape": {
+    "action": "ae.shape.buildShape",
+    "app": "ae",
+    "topic": "shape",
+    "route": "/shape",
+    "verb": "buildShape",
+    "scope": "ae",
+    "access": "edit",
+    "description": "Build ordered groups, parametric shapes, paths, fills, gradients, strokes, dashes and operators in an existing shape layer.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "settings": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "settings"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "ae.preview.frames": {
+    "action": "ae.preview.frames",
+    "app": "ae",
+    "topic": "preview",
+    "route": "/preview",
+    "verb": "preview",
+    "scope": "ae",
+    "access": "export",
+    "description": "Render up to 12 PNGs in one call. Each frame specifies at (seconds) and a new absolute outputPath.",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "frames"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "frames": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "properties": {
+              "at": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10800
+              },
+              "outputPath": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "at",
+              "outputPath"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "stabilizationLayerId": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.advanced.proxy-status": {
+    "action": "pr.advanced.proxy-status",
+    "app": "pr",
+    "topic": "advanced",
+    "route": "/advanced",
+    "verb": "proxy-status",
+    "scope": "sequence",
+    "access": "read",
+    "description": "Read the application-wide Premiere proxy switch. An attached proxy is a separate asset.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.advanced.set-proxy": {
+    "action": "pr.advanced.set-proxy",
+    "app": "pr",
+    "topic": "advanced",
+    "route": "/advanced",
+    "verb": "set-proxy",
+    "scope": "sequence",
+    "access": "edit",
+    "description": "Change the global switch only after reading it, then restore the original value with a fresh ID when done.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "expected": {
+          "type": "boolean"
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "expected",
+        "enabled"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.advanced.inspect": {
+    "action": "pr.advanced.inspect",
+    "app": "pr",
+    "topic": "advanced",
+    "route": "/advanced",
+    "verb": "inspect",
+    "scope": "sequence",
+    "access": "read",
+    "description": "Use timeline for locked tracks and links, effects for parameter chains, text for a specific native text control, transcript for language packs and existing transcription, multicam to detect an existing multicamera master.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "timeline",
+            "effects",
+            "text",
+            "transcript",
+            "multicam"
+          ]
+        },
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "componentIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "propertyIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "locale": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.advanced.preview": {
+    "action": "pr.advanced.preview",
+    "app": "pr",
+    "topic": "advanced",
+    "route": "/advanced",
+    "verb": "preview",
+    "scope": "sequence",
+    "access": "read",
+    "description": "Preview then apply the same edit object and previewRevision. Modes roll, slide, ripple-trim, close-gaps, link, unlink, clip, label, nest, multicam-angles, switch-angle, track-name, apply-chain, reorder-effects, bypass-effect, text, transcript, speed. For speed submit nodeId, rate, reversed and optional maintainAudioPitch. Default requires ClipSpeed. Explicit useQE:true on qualified 27.x builds requires target.documentId, maintainAudioPitch:false and one full linked source for constant rates (0.1x to 10x, forward or reverse) yielding whole sequence frames. Matching linked peers are included without rippling. Use approved local JSON sourcePath only for apply-chain or transcript. Label and transcript affect a source item. See Pr/ADVANCED.md for exact fields.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "edit": {
+          "type": "object",
+          "required": [
+            "mode"
+          ],
+          "properties": {
+            "mode": {
+              "enum": [
+                "roll",
+                "slide",
+                "ripple-trim",
+                "close-gaps",
+                "link",
+                "unlink",
+                "clip",
+                "label",
+                "nest",
+                "multicam-angles",
+                "switch-angle",
+                "track-name",
+                "apply-chain",
+                "reorder-effects",
+                "bypass-effect",
+                "text",
+                "transcript",
+                "speed"
+              ]
+            },
+            "nodeId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "nodeIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "minItems": 1,
+              "maxItems": 200
+            },
+            "frames": {
+              "type": "integer",
+              "minimum": -1000000,
+              "maximum": 1000000
+            },
+            "edge": {
+              "enum": [
+                "start",
+                "end"
+              ]
+            },
+            "rate": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 100
+            },
+            "reversed": {
+              "type": "boolean"
+            },
+            "maintainAudioPitch": {
+              "type": "boolean"
+            },
+            "useQE": {
+              "type": "boolean"
+            },
+            "startTicks": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,18})$"
+            },
+            "endTicks": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,18})$"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "label": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 15
+            },
+            "type": {
+              "enum": [
+                "video",
+                "audio"
+              ]
+            },
+            "track": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 127
+            },
+            "order": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 1
+            },
+            "componentIndex": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "propertyIndex": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "bypass": {
+              "type": "boolean"
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 16000
+            },
+            "fontName": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "fontSize": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "bold": {
+              "type": "boolean"
+            },
+            "italic": {
+              "type": "boolean"
+            },
+            "allCaps": {
+              "type": "boolean"
+            },
+            "smallCaps": {
+              "type": "boolean"
+            },
+            "collapseStyles": {
+              "type": "boolean"
+            },
+            "locale": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "replaceTranscript": {
+              "type": "boolean"
+            },
+            "allowDifferentGeometry": {
+              "type": "boolean"
+            },
+            "allowMissingControls": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false,
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "speed"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "nodeId",
+              "rate",
+              "reversed"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "rate"
+                  ]
+                },
+                {
+                  "required": [
+                    "reversed"
+                  ]
+                },
+                {
+                  "required": [
+                    "maintainAudioPitch"
+                  ]
+                },
+                {
+                  "required": [
+                    "useQE"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "sourcePath": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "edit"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.advanced.apply": {
+    "action": "pr.advanced.apply",
+    "app": "pr",
+    "topic": "advanced",
+    "route": "/advanced",
+    "verb": "apply",
+    "scope": "sequence",
+    "access": "edit",
+    "description": "Preview then apply the same edit object and previewRevision. Modes roll, slide, ripple-trim, close-gaps, link, unlink, clip, label, nest, multicam-angles, switch-angle, track-name, apply-chain, reorder-effects, bypass-effect, text, transcript, speed. For speed submit nodeId, rate, reversed and optional maintainAudioPitch. Default requires ClipSpeed. Explicit useQE:true on qualified 27.x builds requires target.documentId, maintainAudioPitch:false and one full linked source for constant rates (0.1x to 10x, forward or reverse) yielding whole sequence frames. Matching linked peers are included without rippling. Use approved local JSON sourcePath only for apply-chain or transcript. Label and transcript affect a source item. See Pr/ADVANCED.md for exact fields.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "edit": {
+          "type": "object",
+          "required": [
+            "mode"
+          ],
+          "properties": {
+            "mode": {
+              "enum": [
+                "roll",
+                "slide",
+                "ripple-trim",
+                "close-gaps",
+                "link",
+                "unlink",
+                "clip",
+                "label",
+                "nest",
+                "multicam-angles",
+                "switch-angle",
+                "track-name",
+                "apply-chain",
+                "reorder-effects",
+                "bypass-effect",
+                "text",
+                "transcript",
+                "speed"
+              ]
+            },
+            "nodeId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "nodeIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "minItems": 1,
+              "maxItems": 200
+            },
+            "frames": {
+              "type": "integer",
+              "minimum": -1000000,
+              "maximum": 1000000
+            },
+            "edge": {
+              "enum": [
+                "start",
+                "end"
+              ]
+            },
+            "rate": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 100
+            },
+            "reversed": {
+              "type": "boolean"
+            },
+            "maintainAudioPitch": {
+              "type": "boolean"
+            },
+            "useQE": {
+              "type": "boolean"
+            },
+            "startTicks": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,18})$"
+            },
+            "endTicks": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,18})$"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "label": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 15
+            },
+            "type": {
+              "enum": [
+                "video",
+                "audio"
+              ]
+            },
+            "track": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 127
+            },
+            "order": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 1
+            },
+            "componentIndex": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "propertyIndex": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "bypass": {
+              "type": "boolean"
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 16000
+            },
+            "fontName": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "fontSize": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "bold": {
+              "type": "boolean"
+            },
+            "italic": {
+              "type": "boolean"
+            },
+            "allCaps": {
+              "type": "boolean"
+            },
+            "smallCaps": {
+              "type": "boolean"
+            },
+            "collapseStyles": {
+              "type": "boolean"
+            },
+            "locale": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "replaceTranscript": {
+              "type": "boolean"
+            },
+            "allowDifferentGeometry": {
+              "type": "boolean"
+            },
+            "allowMissingControls": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false,
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "speed"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "nodeId",
+              "rate",
+              "reversed"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "rate"
+                  ]
+                },
+                {
+                  "required": [
+                    "reversed"
+                  ]
+                },
+                {
+                  "required": [
+                    "maintainAudioPitch"
+                  ]
+                },
+                {
+                  "required": [
+                    "useQE"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "sourcePath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previewRevision": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "edit",
+        "previewRevision"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.advanced.save-chain": {
+    "action": "pr.advanced.save-chain",
+    "app": "pr",
+    "topic": "advanced",
+    "route": "/advanced",
+    "verb": "save-chain",
+    "scope": "sequence",
+    "access": "edit",
+    "description": "Write a new local JSON recipe for ordered non-intrinsic components. Source clips stay untouched.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outputPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "indices": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "required": [
+        "nodeId",
+        "outputPath",
+        "indices"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.audio-transition.preview": {
+    "action": "pr.audio-transition.preview",
+    "app": "pr",
+    "topic": "audio-transition",
+    "route": "/audio-transition",
+    "verb": "preview",
+    "scope": "sequence",
+    "access": "read",
+    "description": "Check native transition availability at this edge before writing. Defaults to Constant Power.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "edge": {
+          "type": "string",
+          "minLength": 1
+        },
+        "frames": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1200
+        },
+        "adjacentNodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "transitionName": {
+          "enum": [
+            "Constant Power",
+            "Constant Gain",
+            "Exponential Fade"
+          ]
+        }
+      },
+      "required": [
+        "nodeId",
+        "edge",
+        "frames"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.audio-transition.preview-remove": {
+    "action": "pr.audio-transition.preview-remove",
+    "app": "pr",
+    "topic": "audio-transition",
+    "route": "/audio-transition",
+    "verb": "preview-remove",
+    "scope": "sequence",
+    "access": "read",
+    "description": "Check native transition availability at this edge before writing. Defaults to Constant Power.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "edge": {
+          "type": "string",
+          "minLength": 1
+        },
+        "frames": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1200
+        },
+        "adjacentNodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "transitionName": {
+          "enum": [
+            "Constant Power",
+            "Constant Gain",
+            "Exponential Fade"
+          ]
+        }
+      },
+      "required": [
+        "nodeId",
+        "edge",
+        "frames"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": false
+  },
+  "pr.audio-transition.add": {
+    "action": "pr.audio-transition.add",
+    "app": "pr",
+    "topic": "audio-transition",
+    "route": "/audio-transition",
+    "verb": "add",
+    "scope": "sequence",
+    "access": "edit",
+    "description": "Check native transition availability at this edge before writing. Defaults to Constant Power.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "edge": {
+          "type": "string",
+          "minLength": 1
+        },
+        "frames": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1200
+        },
+        "adjacentNodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "transitionName": {
+          "enum": [
+            "Constant Power",
+            "Constant Gain",
+            "Exponential Fade"
+          ]
+        },
+        "previewRevision": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "nodeId",
+        "edge",
+        "frames",
+        "previewRevision"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  },
+  "pr.audio-transition.remove": {
+    "action": "pr.audio-transition.remove",
+    "app": "pr",
+    "topic": "audio-transition",
+    "route": "/audio-transition",
+    "verb": "remove",
+    "scope": "sequence",
+    "access": "edit",
+    "description": "Check native transition availability at this edge before writing. Defaults to Constant Power.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "edge": {
+          "type": "string",
+          "minLength": 1
+        },
+        "frames": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1200
+        },
+        "adjacentNodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "transitionName": {
+          "enum": [
+            "Constant Power",
+            "Constant Gain",
+            "Exponential Fade"
+          ]
+        },
+        "previewRevision": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "nodeId",
+        "edge",
+        "frames",
+        "previewRevision"
+      ],
+      "additionalProperties": false
+    },
+    "undoable": false,
+    "mutatesDisk": true
+  }
+}

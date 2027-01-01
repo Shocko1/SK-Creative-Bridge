@@ -1,0 +1,7 @@
+# CPython 3.11 Windows x64, from the official PyPI release file checksums.
+# https://pypi.org/project/opencv-python-headless/4.12.0.88/#files
+opencv-python-headless==4.12.0.88 --hash=sha256:86b413bdd6c6bf497832e346cd5371995de148e579b9774f8eba686dee3f5528
+# https://pypi.org/project/numpy/2.2.6/#files
+numpy==2.2.6 --hash=sha256:e8213002e427c69c45a52bbd94163084025f533a55a59d6f9c5b820774ef3303
+# https://pypi.org/project/scipy/1.15.3/#files
+scipy==1.15.3 --hash=sha256:ae48a786a28412d744c62fd7816a4118ef97e5be0bee968ce8f0a2fba7acf3bb
